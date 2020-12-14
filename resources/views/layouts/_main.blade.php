@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es-es" class="html">
+<head>
+    <title>{!! $title !!} | Certificados Essilor</title>
+    <meta charset="utf-8">
+    <link rel="icon" href="" type="image/jpeg"/>
+    <meta http-equiv=”Content-Type” content=”text/html; charset=ISO-8859-1″/>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="og:title" property="og:title" content="">
+    <meta name="og:image" property="og:image" content=""/>
+    <link href="" rel="canonical">
+    <meta name="referrer" content="origin-when-cross-origin"/>
+    <meta name="description" content="@yield('description')">
+    <meta name="keywords" content="@yield('keywords')">
+    <base href="{!! URL::to('/').'/' !!}"/>
+    <link href="{{ asset('css/app.css') }}" rel="stylesheet" type="text/css"/>
+@yield('headers')
+</head>
+<body class="body" id="body">
+<header id="header" class="header">
+</header>
+<div class="contGeneral" id="contGeneral">
+    @yield('content')
+</div>
+<footer id="footer" class="footer sectionFullWidth dark">
+</footer>
+</body>
+<script src="{{ asset('js/app.js') }}"></script>
+<script src="{{ asset('js/main.js') }}"></script>
+@yield('scripts')
+</html>
