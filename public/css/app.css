@@ -696,7 +696,7 @@ End Form
 @media only screen and (max-width: 1024px ) and (orientation: portrait) {
 
 }
-@media only screen and (max-width: 500px ) {
+@media only screen and (max-width: 600px ) {
     .sectionLeft form .contCampo.W50, form.login .contCampo.W60, form.register .contCampo.W50 {
         width: calc(100% - 10px);
         display: block;
