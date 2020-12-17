@@ -32040,8 +32040,8 @@ window.objValidator = undefined;
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! C:\Users\luisd\PhpstormProjects\certificados-essilor\resources\js\app.js */"./resources/js/app.js");
-module.exports = __webpack_require__(/*! C:\Users\luisd\PhpstormProjects\certificados-essilor\resources\css\app.css */"./resources/css/app.css");
+__webpack_require__(/*! /Users/freddyarcia/PhpstormProjects/certificados-essilor/resources/js/app.js */"./resources/js/app.js");
+module.exports = __webpack_require__(/*! /Users/freddyarcia/PhpstormProjects/certificados-essilor/resources/css/app.css */"./resources/css/app.css");
 
 
 /***/ })

@@ -19,6 +19,12 @@
 </head>
 <body class="body" id="body">
 <header id="header" class="header">
+    <div class="sectionFullWidth">
+        <h3 style="text-align: center;">Elige tu perfil y <span style="color: var(--colorTema1)"><b>verifica la autenticidad</b></span> de tus Lentes Essilor®.</h3>
+        <span class="contLogo">
+            <img src="{{asset('img/home/logoEssilorHeader.jpg')}}" alt="">
+        </span>
+    </div>
 </header>
 <div class="contGeneral" id="contGeneral">
     @yield('content')
@@ -27,6 +33,6 @@
 </footer>
 </body>
 <script src="{{ asset('js/app.js') }}"></script>
-<script src="{{ asset('js/main.js') }}"></script>
+<script src="{{ asset('js/util.js') }}"></script>
 @yield('scripts')
 </html>
