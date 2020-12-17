@@ -197,7 +197,7 @@ p.p1 {margin-bottom: 30px;}
     .W5, .W1, .W15, .W20, .W25, .W30, .W33, .W35 {width: calc(50%);margin: auto;}
     .contCampo.W25 {width: calc(50%);}.column > div {margin: auto;}}
 
-@media only screen and (max-width: 800px){.centerMobile{text-align: center}.column {padding: 10px 5px 10px}.W55,.W60,.W66,.W70,.W75,.W80,.W85{width: 100%;margin: auto;display: block}.contCampo.W50 {width:100%}.contCampo.W25 {width:100%}h1.titulo br {display: none}}
+@media only screen and (max-width: 800px){.centerMobile{text-align: center}.column {padding: 10px 5px 10px}h1.titulo br {display: none}}
 a.linkGeneral {cursor: pointer; color:var(--colorTema1);font-size: 16px;padding: 5px;border-bottom: 1px solid;display: inline-block;}
 a.linkGeneral span.iconLink {color:var(--colorTema1); width: 16px;height: 16px;display: inline-block;vertical-align: middle;margin:0 5px;background-position: center;background-size: 90%;background-repeat: no-repeat;
 }
@@ -666,8 +666,11 @@ End Form
         height: 100%;
         transition: .4s ease;
     }
-    .activeForm .contImg, .activeForm .contForm {
-        height: 50%;
+    .activeForm .contImg {
+        height: 30%;
+    }
+    .activeForm .contForm {
+        height: 70%;
     }
 
     .sectionRight {
@@ -682,7 +685,106 @@ End Form
         bottom: 0;
         left: 0;
     }
+    .contIconGoBack.left, .contIconGoBack.right {
+        transform: translateX(0px);
+        right: 10px;
+        height: 50px;
+        width: 50px;
+        top: calc(30% + 10px);
+    }
 }
 @media only screen and (max-width: 1024px ) and (orientation: portrait) {
 
+}
+@media only screen and (max-width: 500px ) {
+    .sectionLeft form .contCampo.W50, form.login .contCampo.W60, form.register .contCampo.W50 {
+        width: calc(100% - 10px);
+        display: block;
+        margin: auto;
+    }
+    h2 {
+        font-size: 6vw;
+        line-height: 1.3;
+        margin-bottom: 1vw;
+    }
+    .contCampo {
+        padding: 1.8vw 0 2.8vw;
+    }
+    .contCampo label {
+        font-size: 3.5vw;
+        margin-left: 1vw;
+    }
+    .campo {
+        font-size: 3vw;
+        height: 6vw;
+        border-bottom: .4vw solid var(--colorTema1);
+        padding: 0 0 0 6vw;
+        margin-left: 1vw;
+    }
+    .contCampo span.icon {
+        width: 5vw;
+        margin-left: 1vw;
+        margin-bottom: -5vw;
+        margin-top: 2vw;
+    }
+    .btnGeneral, .campo.codigo {
+        min-height: 46px;
+    }
+    :root {
+        --fontSizenP: 4vw;
+        --headerH: 12vw;
+    }
+    .contentImg h1 {
+        font-size: 19vw;
+    }
+    .activeForm .contentImg h1 {
+        transform: translateY(0vw);
+        font-size: 16vw;
+    }
+    form.register.active {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    form.register.active {
+        overflow-x: hidden;
+        overflow-y: auto;
+        height: 100%;
+        padding: 7vw 0;
+    }
+    h3 {
+        font-size: 4.1vw;
+    }
+    form.code h3 {
+        margin-bottom: 3vw;
+    }
+    form.code h4 {
+        text-align: center;
+        font-weight: 500;
+        margin-bottom: 6vw;
+    }
+    h4 {
+        font-size: 4.3vw;
+        line-height: 1.2;
+    }
+    #header > div h3 {
+        width: calc(100% - 13vw);
+        padding-left: 2vw;
+        padding-top: 1.1vw;
+        line-height: 1.2;
+        font-size: 4.2vw;
+        display: inline-block;
+        text-align: left !important;
+    }
+    .contLogo {
+        width: 13vw;
+        padding: 1.2vw;
+    }
+    #header > div h3 span {
+        margin: 0;
+        line-height: 1;
+        display: inline-block;
+    }
+    #header > div h3 b {
+        line-height: 1;
+    }
 }

@@ -21,9 +21,9 @@ let screenHeight = window.innerHeight;
 function reportWindowSize() {
     screenWidth = window.innerWidth;
     screenHeight = window.innerHeight;
-    if(screenHeight > (screenWidth * 1.15)){
+/*    if(screenHeight > (screenWidth * 1.15)){
         alert('eso')
-    }
+    }*/
 }
 window.addEventListener('resize', reportWindowSize);
 
