@@ -741,11 +741,7 @@ End Form
         transform: translateY(0vw);
         font-size: 16vw;
     }
-    form.register.active {
-        overflow-x: hidden;
-        overflow-y: auto;
-    }
-    form.register.active {
+    form.register.active, .sectionLeft form {
         overflow-x: hidden;
         overflow-y: auto;
         height: 100%;

@@ -21,9 +21,7 @@ let screenHeight = window.innerHeight;
 function reportWindowSize() {
     screenWidth = window.innerWidth;
     screenHeight = window.innerHeight;
-/*    if(screenHeight > (screenWidth * 1.15)){
-        alert('eso')
-    }*/
+    resetAllAction();
 }
 window.addEventListener('resize', reportWindowSize);
 
@@ -91,34 +89,37 @@ sectionRightContImg.addEventListener('click', (e) => {
     body.classList.add('activeForm');
 });
 
-
-actionGoBack.addEventListener('click', (e) => {
+function resetAllAction()  {
     if(screenHeight > (screenWidth * 1.15)){
-        contForm.forEach((item, index) => {
-            if (index === 0) {
-                item.style.transform = 'translate(0, 0)';
-            }
-            if (index === 1) {
-                item.style.transform = 'translate(0, 0)';
-            }
-        });
+    contForm.forEach((item, index) => {
+        if (index === 0) {
+            item.style.transform = 'translate(0, 0)';
+        }
+        if (index === 1) {
+            item.style.transform = 'translate(0, 0)';
+        }
+    });
 
         sectionRight.style.transform = 'translateY(100%)';
         sectionRight.style.height = '50%';
         sectionLeft.style.height = '50%';
-    } else {
-        contForm.forEach((item, index) => {
-            sectionLeft.style.width = '50%';
-            sectionRight.style.width = '50%';
-            if (index === 0) {
-                item.style.transform = 'translate(-100%, 0)';
-            }
-            if (index === 1) {
-                item.style.transform = 'translate(100%, 0)';
-            }
-        });
-    }
-
+        sectionRight.style.width = '100%';
+        sectionLeft.style.width = '100%';
+} else {
+    contForm.forEach((item, index) => {
+        sectionLeft.style.width = '50%';
+        sectionRight.style.width = '50%';
+        sectionRight.style.height = '100%';
+        sectionLeft.style.height = '100%';
+        sectionRight.style.transform = 'translateY(0)';
+        if (index === 0) {
+            item.style.transform = 'translate(-100%, 0)';
+        }
+        if (index === 1) {
+            item.style.transform = 'translate(100%, 0)';
+        }
+    });
+}
     actionGoBack.classList.remove('right');
     actionGoBack.classList.remove('left');
     body.classList.remove('activeForm');
@@ -127,6 +128,10 @@ actionGoBack.addEventListener('click', (e) => {
     formRegister.classList.remove('inactive');
     formRegister.classList.remove('active');
     formCode.classList.remove('active');
+}
+
+actionGoBack.addEventListener('click', (e) => {
+    resetAllAction()
 })
 
 registerNow.addEventListener('click', (e) => {
