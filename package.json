@@ -20,8 +20,14 @@
         "vue-template-compiler": "^2.6.12"
     },
     "dependencies": {
+        "@fortawesome/fontawesome-free": "^5.15.1",
+        "bootstrap": "^4.5.3",
+        "chart.js": "^2.9.4",
+        "datatables.net": "^1.10.23",
+        "datatables.net-bs4": "^1.10.23",
         "jquery": "^3.5.1",
         "jquery-confirm": "^3.3.4",
-        "jquery-validation": "^1.19.2"
+        "jquery-validation": "^1.19.2",
+        "jquery.easing": "^1.4.1"
     }
 }

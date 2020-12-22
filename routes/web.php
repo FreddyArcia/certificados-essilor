@@ -14,3 +14,5 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', '\App\Http\Controllers\Home\HomeController@index');
+Route::get('/dashboard/login','\App\Http\Controllers\Dashboard\LoginController@login');
+Route::get('/dashboard/index','\App\Http\Controllers\Dashboard\DashboardController@index');

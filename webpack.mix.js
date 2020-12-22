@@ -15,6 +15,10 @@ mix.js('resources/js/app.js', 'public/js')
     .postCss('resources/css/app.css', 'public/css', [
         //
     ]);
+mix.js('resources/js/app_admin.js', 'public/js')
+    .postCss('resources/css/app_admin.css', 'public/css', [
+        //
+    ]);
 mix.browserSync({
     proxy: 'http://localhost:8000'
 });
