@@ -12,9 +12,69 @@ require('datatables.net-bs4');
 window.baseUrl = document.getElementsByTagName('base')[0].href;
 window.form = undefined;
 window.objValidator = undefined;
+window.$.fn.dataTable.defaults.language = {
+    "decimal": ",",
+    "thousands": ".",
+    "info": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+    "infoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+    "infoPostFix": "",
+    "infoFiltered": "(filtrado de un total de _MAX_ registros)",
+    "loadingRecords": "Cargando...",
+    "lengthMenu": "Mostrar _MENU_ registros",
+    "paginate": {
+        "first": "Primero",
+        "last": "Último",
+        "next": "Siguiente",
+        "previous": "Anterior"
+    },
+    "processing": "Procesando...",
+    "search": "Buscar:",
+    "searchPlaceholder": "Término de búsqueda",
+    "zeroRecords": "No se encontraron resultados",
+    "emptyTable": "Ningún dato disponible en esta tabla",
+    "aria": {
+        "sortAscending":  ": Activar para ordenar la columna de manera ascendente",
+        "sortDescending": ": Activar para ordenar la columna de manera descendente"
+    },
+    //only works for built-in buttons, not for custom buttons
+    "buttons": {
+        "create": "Nuevo",
+        "edit": "Cambiar",
+        "remove": "Borrar",
+        "copy": "Copiar",
+        "csv": "fichero CSV",
+        "excel": "tabla Excel",
+        "pdf": "documento PDF",
+        "print": "Imprimir",
+        "colvis": "Visibilidad columnas",
+        "collection": "Colección",
+        "upload": "Seleccione fichero...."
+    },
+    "select": {
+        "rows": {
+            _: '%d filas seleccionadas',
+            0: 'clic fila para seleccionar',
+            1: 'una fila seleccionada'
+        }
+    }
+};
+window.$.fn.dataTable.defaults.order= false;
 (function ($) {
     "use strict";
     //region Theme Initialization
+    // Add active state to sidbar nav links
+    var path = window.location.href; // because the 'href' property of the DOM element is the absolute path
+    $("#accordionSidebar a.nav-link").each(function() {
+        if (this.href === path) {
+            $(this).addClass("active");
+            $($(this).parent()).addClass("active");
+            $.each($($(this).siblings('.collapse')).find('a'),function (index,item){
+                if(item.href===path){
+                    $(item).addClass("active");
+                }
+            });
+        }
+    });
     // Toggle the side navigation
     $("#sidebarToggle, #sidebarToggleTop").on('click', function(e) {
         $("body").toggleClass("sidebar-toggled");
@@ -67,6 +127,30 @@ window.objValidator = undefined;
         e.preventDefault();
     });
     //endregion
+    jQuery.validator.setDefaults({
+        onfocusout: function (e) {
+            this.element(e);
+        },
+
+        highlight: function (element) {
+            jQuery(element).closest('.form-control').addClass('is-invalid');
+        },
+        unhighlight: function (element) {
+            jQuery(element).closest('.form-control').removeClass('is-invalid');
+            jQuery(element).closest('.form-control').addClass('is-valid');
+        },
+
+        errorElement: 'div',
+        errorClass: 'invalid-feedback',
+        errorPlacement: function (error, element) {
+            if (element.parent('.input-group-prepend').length) {
+                $(element).siblings(".invalid-feedback").append(error);
+                //error.insertAfter(element.parent());
+            } else {
+                error.insertAfter(element);
+            }
+        },
+    });
     $.fn.button = function (action) {
         if (action === 'loading' && this.data('loading-text')) {
             this.data('original-text', this.html()).html(this.data('loading-text')).prop('disabled', true);
@@ -173,4 +257,5 @@ window.objValidator = undefined;
             buttons: options
         });
     }
+    $('[rel=dataTable]').DataTable();
 }(jQuery));

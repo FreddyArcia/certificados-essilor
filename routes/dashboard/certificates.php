@@ -1,0 +1,17 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+Route::get('/dashboard/certificates','\App\Http\Controllers\Dashboard\CertificateController@index')->name('dash.certs');
+Route::get('/dashboard/certificates/load','\App\Http\Controllers\Dashboard\CertificateController@load')->name('dash.certs.load');
+
