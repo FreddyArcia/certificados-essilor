@@ -92616,11 +92616,11 @@ window.$.fn.dataTable.defaults.order = false;
       Ok: function Ok() {
         if (_callback) _callback();
       },
-      close: function close() {
+      cerrar: function cerrar() {
         if (_cancelCallBack) _cancelCallBack();
       }
     };else options = {
-      close: function close() {}
+      cerrar: function cerrar() {}
     };
     $.confirm({
       title: title,
@@ -92652,8 +92652,6 @@ window.$.fn.dataTable.defaults.order = false;
   };
 
   $.customFormConfirm = function (title, msg, _callback, btnOK, state, bootstrap) {
-    var _cancelCallBack = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : undefined;
-
     var options = {};
     if (btnOK) options = {
       formSubmit: {

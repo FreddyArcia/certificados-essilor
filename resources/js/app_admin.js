@@ -178,14 +178,14 @@ window.$.fn.dataTable.defaults.order= false;
                     if (_callback)
                         _callback();
                 },
-                close: function () {
+                cerrar: function () {
                     if (_cancelCallBack)
                         _cancelCallBack();
                 }
             };
         else
             options = {
-                close: function () {
+                cerrar: function () {
 
                 }
             };
@@ -218,7 +218,7 @@ window.$.fn.dataTable.defaults.order= false;
             buttons: options
         });
     }
-    $.customFormConfirm = function (title, msg, _callback, btnOK, state, bootstrap, _cancelCallBack = undefined) {
+    $.customFormConfirm = function (title, msg, _callback, btnOK, state, bootstrap) {
         var options = {};
         if (btnOK)
             options = {

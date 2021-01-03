@@ -12,4 +12,6 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/dashboard/reports','\App\Http\Controllers\Dashboard\ReportsController@index')->name('dash.rep');
+Route::get('/dashboard/reports','\App\Http\Controllers\Dashboard\ReportsController@index')
+    ->middleware('auth')
+    ->name('dash.rep');

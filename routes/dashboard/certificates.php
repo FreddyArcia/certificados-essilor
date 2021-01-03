@@ -12,6 +12,10 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/dashboard/certificates','\App\Http\Controllers\Dashboard\CertificateController@index')->name('dash.certs');
-Route::get('/dashboard/certificates/load','\App\Http\Controllers\Dashboard\CertificateController@load')->name('dash.certs.load');
+Route::get('/dashboard/certificates','\App\Http\Controllers\Dashboard\CertificateController@index')
+    ->middleware('auth')
+    ->name('dash.certs');
+Route::get('/dashboard/certificates/load','\App\Http\Controllers\Dashboard\CertificateController@load')
+    ->middleware('auth')
+    ->name('dash.certs.load');
 

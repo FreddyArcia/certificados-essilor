@@ -15,5 +15,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', '\App\Http\Controllers\Home\HomeController@index');
 require_once ('dashboard/dashboard.php');
+require_once ('dashboard/products.php');
 require_once ('dashboard/certificates.php');
 require_once ('dashboard/reports.php');

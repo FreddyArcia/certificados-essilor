@@ -1,19 +1,40 @@
-(function ($){
-    "use strict";
-    const btn_form_login=document.getElementById('login-form-btn');
-
-    function login(){
-        form=$(btn_form_login.form);
-        objValidator=form.validate();
+let login={
+    validateWithKey:function (e,$obj){
+        if(e.keyCode === 13){
+            this.validate($obj);
+        }
+    },
+    validate:function ($obj){
+        window.form=$($obj.form);
+        window.objValidator=form.validate();
         if(form.valid()){
-            $(btn_form_login).button('loading');
-            setTimeout(()=>{
-                window.location.href=baseUrl+'dashboard'
-            },1000)
-
+            $($obj).button('loading');
+            let url = baseUrl + 'dashboard/login/validateCredentials';
+            let data = form.serialize();
+            axios.post(url, data)
+                .then((response) => {
+                    if (response.data) {
+                        if (!response.data.error) {
+                            $.customConfirmNoCancel('Confirmación!', response.data.msg, function () {
+                                $($obj).button('reset');
+                                window.location.href=response.data.redirect;
+                            }, true, 'ok', true);
+                        } else {
+                            $($obj).button('reset');
+                            $.errorAlert(response.data.msg, true);
+                        }
+                    }
+                })
+                .catch(error => {
+                    $($obj).button('reset');
+                    $.errorAlert('Error del servidor, por favor contacte al administrador del sistema', true);
+                    console.log(error.response)
+                });
         }
     }
+}
 
-    btn_form_login.addEventListener('click',login,true);
 
-}(jQuery));
+
+
+

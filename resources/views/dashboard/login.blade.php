@@ -25,7 +25,7 @@
                                 <div class="text-center">
                                     <h1 class="h4 text-gray-900 mb-4">Ingreso Administrativo</h1>
                                 </div>
-                                <form id="login-form" class="user" novalidate>
+                                <form id="login-form" class="user" novalidate onkeydown="login.validateWithKey(event,$(this).find('button')[0])">
                                     <div class="form-group">
                                         <label for="email">Correo/Usuario*</label>
                                         <input type="email" class="form-control form-control-user"
@@ -39,7 +39,7 @@
                                                data-rule-required="true" data-msg-required="Este campo es requerido">
                                     </div>
                                     <button id="login-form-btn" type="button" class="btn btn-primary btn-user btn-block" data-loading-text="<span class='spinner-grow spinner-grow-sm'
-                                    role='status' aria-hidden='true'></span> Validando...">
+                                    role='status' aria-hidden='true'></span> Validando..." onclick="login.validate(this)">
                                         Ingresar
                                     </button>
                                 </form>

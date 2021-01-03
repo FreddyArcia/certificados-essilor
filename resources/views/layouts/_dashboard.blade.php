@@ -30,6 +30,28 @@
                 <i class="fas fa-fw fa-tachometer-alt"></i>
                 <span>Dashboard</span></a>
         </li>
+        <hr class="sidebar-divider">
+
+        <!-- Heading -->
+        <div class="sidebar-heading">
+            Configuracion
+        </div>
+
+        <!-- Nav Item - Pages Collapse Menu -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="{{str_contains(url()->current(), 'products')?url()->current():'#'}}" data-toggle="collapse" data-target="#Productos"
+               aria-expanded="{{str_contains(url()->current(), 'certificates')?'true':'false'}}" aria-controls="collapseProductos">
+                <i class="fas fa-fw fa-box"></i>
+                <span>Productos</span>
+            </a>
+            <div id="Productos" class="collapse {{str_contains(url()->current(), 'products')?'show':''}}" aria-labelledby="headingProductos" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Productos Essilor:</h6>
+                    <a class="collapse-item" href="{{route('dash.prod.new')}}">Crear</a>
+                    <a class="collapse-item" href="{{route('dash.prod')}}">Ver</a>
+                </div>
+            </div>
+        </li>
 
         <!-- Divider -->
         <hr class="sidebar-divider">
@@ -213,7 +235,7 @@
                     <li class="nav-item dropdown no-arrow">
                         <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">Luis Romero</span>
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{$userLogged?$user->name:''}}</span>
                             <i></i>
                             <img alt="Profile Pic" class="img-profile rounded-circle"
                                  src="{{asset('img/dashboard/Missing_avatar.png')}}">
@@ -234,7 +256,7 @@
                                 Activity Log
                             </a>
                             <div class="dropdown-divider"></div>--}}
-                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#logoutModal">
+                            <a class="dropdown-item" href="{{route('dash.logout')}}" >
                                 <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                                 Cerrar Sesion
                             </a>

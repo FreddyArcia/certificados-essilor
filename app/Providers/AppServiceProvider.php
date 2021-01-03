@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\EssilorProduct;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -13,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        Schema::defaultStringLength(191);
     }
 
     /**
@@ -23,6 +26,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        view()->composer('dashboard.*', function ($view) {
+            $view->with('user', Auth::user());
+            $view->with('userLogged', Auth::check());
+        });
+        view()->composer(['dashboard.products.list'], function ($view) {
+            $view->with('products', EssilorProduct::all());
+        });
     }
 }
