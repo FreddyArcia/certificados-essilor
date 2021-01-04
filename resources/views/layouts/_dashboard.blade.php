@@ -66,8 +66,9 @@
             <div id="certificados" class="collapse {{str_contains(url()->current(), 'certificates')?'show':''}}" aria-labelledby="headingCertificados" data-parent="#accordionSidebar">
                 <div class="bg-white py-2 collapse-inner rounded">
                     <h6 class="collapse-header">Operaciones:</h6>
-                    <a class="collapse-item" href="{{route('dash.certs')}}">Validacion</a>
-                    <a class="collapse-item" href="{{route('dash.certs.load')}}">Carga</a>
+                    <a class="collapse-item" href="{{route('dash.certs.load')}}">Carga Masiva</a>
+                    <a class="collapse-item" href="{{route('dash.certs.new')}}">Crear</a>
+                    <a class="collapse-item" href="{{route('dash.certs')}}">Ver</a>
                 </div>
             </div>
         </li>
