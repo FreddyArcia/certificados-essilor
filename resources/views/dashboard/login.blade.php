@@ -7,7 +7,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <base href="{!! URL::to('/').'/' !!}"/>
-    <title>SB Admin 2 - Login</title>
+    <title>{!! $title !!} | Dashboard</title>
     <link href="{{asset('css/app_admin.css')}}" rel="stylesheet">
 
 </head>
