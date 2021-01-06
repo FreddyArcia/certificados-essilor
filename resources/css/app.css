@@ -618,13 +618,98 @@ End Form
     border-right: 0;
 }
 
+section.contPopUp {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,.8);
+    transition: .6s ease;
+    transform: translateX(-100vw);
+}
+section.contPopUp.active {
+    transform: translateX(0vw);
+}
+section.contPopUp .popUp {
+    display: block;
+    max-width: 500px;
+    max-height: 94vh;
+    overflow: auto;
+    width: calc(100% - 30px);
+    background: #ffffff;
+    padding: calc(var(--headerH) / 2) calc(var(--headerH) / 2);
+    box-shadow: 0 0 30px rgba(0,0,0,.1);
+    transition: .6s ease;
+    transform: translateX(calc(50vw - 260px));
+}
+section.contPopUp.active .popUp {
+    transform: translateX(0vw);
+}
+section.contPopUp .popUp .contIcon {
+    text-align: center;
+    padding-bottom: calc(var(--headerH) / 2);
+}
+section.contPopUp .popUp .title {
+    font-size: 30px;
+    text-align: center;
+    padding-bottom: calc(var(--headerH) / 2);
+    margin-bottom: calc(var(--headerH) / 2);
+    position: relative;
+}
+section.contPopUp .popUp .title::after {
+    content: '';
+    position: absolute;
+    left: 30%;
+    bottom: 0;
+    height: 3px;
+    width: 40%;
+    background: var(--colorTema1);
+}
+section.contPopUp .popUp .textBox {
+    text-align: center;
+    padding-bottom: calc(var(--headerH) / 2);
+    display: block;
+    margin: auto;
+    width: 80%;
+    font-size: 20px;
+}
 
-
-
-
-
-
-
+section.contPopUp .popUp  .subtitle {
+    text-align: center;
+    font-size: 24px;
+    color: var(--colorTema1);
+    text-transform: uppercase;
+}
+section.contPopUp .contLogoPopUp {
+    position: absolute;
+    right: 2vw;
+    bottom: 2vw;
+    width: 15vw;
+    max-width: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+section.contPopUp .contLogoPopUp img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+section.contPopUp .btnGeneral {
+    display: flex;
+    margin: calc(var(--headerH) / 2) auto 0;
+    max-width: 200px;
+}
+@media only screen and (min-width: 1366px ) {
+    section.contPopUp .contLogoPopUp {
+        width: 8vw;
+    }
+}
 #__bs_notify__ {
     display: none !important;
 }
@@ -690,6 +775,19 @@ End Form
 
 }
 @media only screen and (max-width: 600px ) {
+    section.contPopUp .popUp .subtitle {
+        font-size: 16px;
+    }
+    section.contPopUp .popUp .textBox {
+        width: 100%;
+        font-size: 14px;
+    }
+    section.contPopUp .popUp .title {
+        font-size: 20px;
+    }
+    section.contPopUp .popUp .contIcon img {
+        width: 35px;
+    }
     .sectionLeft form .contCampo.W50, form.login .contCampo.W60, form.register .contCampo.W50 {
         width: calc(100% - 10px);
         display: block;

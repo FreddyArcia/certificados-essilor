@@ -256,6 +256,32 @@
         </div>
     </div>
 </section>
+    <section class="contPopUp active">
+        <div class="popUp">
+            <div class="contIcon">
+                <img src="{{asset('img/home/check_icon.png')}}" alt="">
+{{--                <img src="{{asset('img/home/x_icon.png')}}" alt="">--}}
+            </div>
+            <div class="contText">
+                <h1 class="title">Certificado verificado
+                    correctamente</h1>
+                <p class="textBox"><b>El código de tu certificado
+                        es original y auténtico.</b>
+                    Tienes en tus manos un producto
+                    de la mejor calidad con la tecnología
+                    que solo Essilor te puede dar.</p>
+                <h2 class="subtitle">¡Gracias por elegir los mejores
+                    lentes para cuidar
+                    la visión de tus pacientes!</h2>
+                <a href="/" class="btnGeneral">
+                    ir al inicio
+                </a>
+            </div>
+        </div>
+        <div class="contLogoPopUp">
+            <img src="{{asset('img/home/logoPopUp.png')}}" alt="">
+        </div>
+    </section>
 @endsection
 
 @section('scripts')
