@@ -15,7 +15,10 @@ use Illuminate\Support\Facades\Route;
 //region Get
 Route::get('/dashboard/login','\App\Http\Controllers\Dashboard\LoginController@login')->name('dash.login');
 Route::get('/dashboard/logout','\App\Http\Controllers\Dashboard\LoginController@logout')->name('dash.logout');
-Route::get('/dashboard','\App\Http\Controllers\Dashboard\DashboardController@index')
+/*Route::get('/dashboard','\App\Http\Controllers\Dashboard\DashboardController@index')
+    ->middleware('auth')
+    ->name('dash');*/
+Route::get('/dashboard','\App\Http\Controllers\Dashboard\CertificateController@index')
     ->middleware('auth')
     ->name('dash');
 //endregion
