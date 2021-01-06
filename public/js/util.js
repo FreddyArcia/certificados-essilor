@@ -111,7 +111,7 @@ function resetAllAction()  {
         sectionRight.style.width = '50%';
         sectionRight.style.height = '100%';
         sectionLeft.style.height = '100%';
-        sectionRight.style.transform = 'translateY(0)';
+        sectionRight.style.transform = 'translateY(0 )';
         if (index === 0) {
             item.style.transform = 'translate(-100%, 0)';
         }
@@ -120,7 +120,7 @@ function resetAllAction()  {
         }
     });
 }
-    actionGoBack.classList.remove('right');
+        actionGoBack.classList.remove('right');
     actionGoBack.classList.remove('left');
     body.classList.remove('activeForm');
     body.classList.remove('activeRegister');
