@@ -4,7 +4,15 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\Code;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Pion\Laravel\ChunkUpload\Exceptions\UploadMissingFileException;
+use Pion\Laravel\ChunkUpload\Handler\AbstractHandler;
+use Pion\Laravel\ChunkUpload\Handler\HandlerFactory;
+use Pion\Laravel\ChunkUpload\Receiver\FileReceiver;
 
 class CertificateController extends Controller
 {
@@ -28,8 +36,117 @@ class CertificateController extends Controller
         $title = 'Carga de certificados';
         return view('dashboard.certificates.load', compact('title'));
     }
+    /**
+     * Handles the file upload
+     *
+     * @param Request $request
+     *
+     * @return \Illuminate\Http\JsonResponse
+     *
+     * @throws UploadMissingFileException
+     * @throws \Pion\Laravel\ChunkUpload\Exceptions\UploadFailedException
+     */
+    public function upload(Request $request): \Illuminate\Http\JsonResponse
+    {
+        // create the file receiver
+        $receiver = new FileReceiver("file", $request, HandlerFactory::classFromRequest($request));
+        // check if the upload is success, throw exception or return response you need
+        if ($receiver->isUploaded() === false) {
+            throw new UploadMissingFileException();
+        }
+        // receive the file
+        $save = $receiver->receive();
+        // check if the upload has finished (in chunk mode it will send smaller files)
+        if ($save->isFinished()) {
+            // save the file and return any response you need, current example uses `move` function. If you are
+            // not using move, you need to manually delete the file by unlink($save->getFile()->getPathname())
+            return $this->saveFile($save->getFile());
+        }
+        // we are in chunk mode, lets send the current progress
+        /** @var AbstractHandler $handler */
+        $handler = $save->handler();
+        return response()->json([
+            "done" => $handler->getPercentageDone(),
+            'status' => true
+        ]);
+    }
 
+    /**
+     * Saves the file
+     *
+     * @param UploadedFile $file
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    protected function saveFile(UploadedFile $file): \Illuminate\Http\JsonResponse
+    {
+        $fileName = $this->createFilename($file);
+        // Group files by mime type
+        $mime = str_replace('/', '-', $file->getMimeType());
+        // Group files by the date (week
+        $dateFolder = date("Y-m-W");
+        // Build the file path
+        $filePath = "upload/";
+        $finalPath = storage_path("app/".$filePath);
+        // move the file name
+        $file->move($finalPath, $fileName);
+        return response()->json([
+            'path' => $filePath,
+            'name' => $fileName,
+            'mime_type' => $mime
+        ]);
+    }
+    /**
+     * Create unique filename for uploaded file
+     * @param UploadedFile $file
+     * @return string
+     */
+    protected function createFilename(UploadedFile $file): string
+    {
+        $extension = $file->getClientOriginalExtension();
+        $filename = 'BD_CODES_ESSILOR'; // Filename without extension
+        // Add timestamp hash to name of the file
+        $filename .= "." . $extension;
+        return $filename;
+    }
 
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function dataDump(Request $request): \Illuminate\Http\JsonResponse
+    {
+        try {
+            ini_set('max_execution_time', 300);
+            ini_set('max_allowed_packet ', '512M');
+            ini_set('memory_limit', '512M');
+            $location = "upload\BD_CODES_ESSILOR";
+            $filename = $location. ".csv";
+            $filepath = str_replace('\\', '\\\\',addslashes(storage_path($filename)));
+            DB::connection()->disableQueryLog();
+            $pdo = DB::connection()->getPdo();
+            $query = "SET FOREIGN_KEY_CHECKS = 0; TRUNCATE table codes; SET FOREIGN_KEY_CHECKS = 1; set sql_log_bin=0; set unique_checks = 0; LOAD DATA LOCAL INFILE 'C:/Users/luisd/PhpstormProjects/certificados-essilor/storage/app/upload/BD_CODES_ESSILOR.csv' REPLACE INTO TABLE codes CHARACTER SET latin1  FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n' (code,@essilor_product_id,@status,@created_at) set essilor_product_id = ".$request->only('essilor_product_id')['essilor_product_id']."; set status= 1; set created_at= 'date('Y-m-d H:i:s')'";
+            $pdo->exec($query);
+            return response()->json([
+                'msg' => ' se creo exitosamente!',
+                'redirect'=>route('dash.certs'),
+                'error' => false
+            ]);
+        } catch (\PDOException $e) {
+            return response()->json([
+                'msg' => 'Error: ' . $query,
+                'error' => true
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'msg' => 'Error: ' . $query,
+                'error' => true
+            ]);
+        }
+
+    }
     /**
      * Show the form for creating a new resource.
      *

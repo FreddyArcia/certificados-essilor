@@ -30,6 +30,7 @@
         "jquery-validation": "^1.19.2",
         "jquery.easing": "^1.4.1",
         "moment": "^2.29.1",
-        "moment-timezone": "^0.5.32"
+        "moment-timezone": "^0.5.32",
+        "resumablejs": "^1.1.0"
     }
 }

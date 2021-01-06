@@ -40,4 +40,10 @@ Route::post('/dashboard/certificates/store','\App\Http\Controllers\Dashboard\Cer
 Route::post('/dashboard/certificates/update/{id}','\App\Http\Controllers\Dashboard\CertificateController@update')
     ->middleware('auth')
     ->name('dash.certs.update');
+Route::post('/dashboard/certificates/upload','\App\Http\Controllers\Dashboard\CertificateController@upload')
+    ->middleware('auth')
+    ->name('dash.certs.upload');
+Route::post('/dashboard/certificates/dataDump','\App\Http\Controllers\Dashboard\CertificateController@dataDump')
+    ->middleware('auth')
+    ->name('dash.certs.dataDump');
 //endregion

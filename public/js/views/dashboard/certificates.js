@@ -19,15 +19,15 @@
                 }
             },
             {
-                data: 'status', searchable: false,render:function (data,type,row,meta){
-                    return data===1?'Activo':'Inactivo';
+                data: 'status', searchable: false, render: function (data, type, row, meta) {
+                    return data === 1 ? 'Activo' : 'Inactivo';
                 }
             },
             {
-                data: 'validated_codes', searchable: false, render:function (data,type,row,meta){
-                    if(data.length>0){
+                data: 'validated_codes', searchable: false, render: function (data, type, row, meta) {
+                    if (data.length > 0) {
                         return '<span class="badge rounded-pill bg-success">Validado</span>';
-                    }else{
+                    } else {
                         return '<span class="badge rounded-pill bg-light text-dark">No Validado</span>';
                     }
                 }
@@ -36,14 +36,107 @@
                 "data": "id",
                 "render": function (data, type, row, meta) {
                     if (type === 'display') {
-                        data = '<td><a data-loading-text="<span class=\'spinner-grow spinner-grow-sm\' role=\'status\' aria-hidden=\'true\'></span>" onclick="certificates.deleteCert(this,'+data+')" ><i class="fas fa-trash-alt"></i></a>' +
-                            ' - <a href="'+baseUrl+'dashboard/certificates/edit/'+data+'" data-loading-text="<span class=\'spinner-grow spinner-grow-sm\' role=\'status\' aria-hidden=\'true\'></span>"><i class="fas fa-edit"></i></a></td>';
+                        data = '<td><a data-loading-text="<span class=\'spinner-grow spinner-grow-sm\' role=\'status\' aria-hidden=\'true\'></span>" onclick="certificates.deleteCert(this,' + data + ')" ><i class="fas fa-trash-alt"></i></a>' +
+                            ' - <a href="' + baseUrl + 'dashboard/certificates/edit/' + data + '" data-loading-text="<span class=\'spinner-grow spinner-grow-sm\' role=\'status\' aria-hidden=\'true\'></span>"><i class="fas fa-edit"></i></a></td>';
                     }
                     return data;
                 }
             }
         ]
     });
+    let $fileUpload = $('#resumable-browse'),
+        $fileUploadDrop = $('#resumable-drop'),
+        $uploadList = $("#file-upload-list"),
+        $hasfile = false,
+        $uploadbuton = $('#upload_btn'),
+        $initDataInsertBtn=$('#init_data_insert');
+
+    if ($fileUpload.length > 0 && $fileUploadDrop.length > 0) {
+        var resumable = new Resumable({
+            // Use chunk size that is smaller than your maximum limit due a resumable issue
+            // https://github.com/23/resumable.js/issues/51
+            chunkSize: 1 * 1024 * 1024, // 1MB
+            simultaneousUploads: 3,
+            testChunks: false,
+            throttleProgressCallbacks: 1,
+            // Get the url from data-url tag
+            target: $fileUpload.data('url'),
+            // Append token to the request - required for web routes
+            query: {_token: $('input[name=_token]').val()},
+            fileType: ['csv'],
+        });
+
+        // Resumable.js isn't supported, fall back on a different method
+        if (!resumable.support) {
+            $('#resumable-error').show();
+        } else {
+            // Show a place for dropping/selecting files
+            $fileUploadDrop.show();
+            resumable.assignDrop($fileUpload[0]);
+            resumable.assignBrowse($fileUploadDrop[0]);
+
+            // Handle file add event
+            resumable.on('fileAdded', function (file) {
+                $hasfile = true;
+                $fileUpload.siblings('label').html(file.fileName);
+
+                resumable.upload();
+                $uploadList.show();
+                $uploadList.append('<div class="progress mb-4">\n' +
+                    '                                        <div id="progressBarCalc" class="progress-bar" role="progressbar" style="width: 0%"\n' +
+                    '                                            aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>\n' +
+                    '                                    </div>');
+            });
+            resumable.on('fileSuccess', function (file, message) {
+                // Reflect that the file upload has completed
+                $hasfile=false;
+                $($uploadbuton).button('reset');
+                $initDataInsertBtn.removeAttr('disabled');
+                $('#resumable-success').html('Archivo cargado, ya puede iniciar el proceso de volcado!')
+                    .show();
+            });
+            $initDataInsertBtn.on('click',function (){
+                window.form = $(this.form);
+                window.objValidator = window.form.validate();
+                if (window.form.valid()) {
+                    $(this).button('loading');
+                    let url = baseUrl + 'dashboard/certificates/dataDump';
+                    let data = form.serialize();
+                    axios.post(url, data)
+                        .then((response) => {
+                            if (response.data) {
+                                if (!response.data.error) {
+                                    $.customConfirmNoCancel('Confirmación!', response.data.msg, function () {
+                                        $(this).button('reset');
+                                        window.location.href = response.data.redirect;
+                                    }, true, 'ok', true);
+                                } else {
+                                    $(this).button('reset');
+                                    $.errorAlert(response.data.msg, true);
+                                }
+                            }
+                        })
+                        .catch(error => {
+                            $(this).button('reset');
+                            $.errorAlert('Error del servidor, por favor contacte al administrador del sistema', true);
+                            console.log(error.response)
+                        });
+                }
+            });
+            resumable.on('fileError', function (file, message) {
+                // Reflect that the file upload has resulted in error
+                $hasfile=false;
+                $('#resumable-error').html('El archivo no pudo ser cargado: ' + message + '')
+                    .show();
+            });
+            resumable.on('fileProgress', function (file) {
+                // Handle progress for both the file and the overall upload
+                $('#progressBarCalc').attr('aria-valuenow', Math.floor(file.progress() * 100))
+                    .css({width: Math.floor(resumable.progress() * 100) + '%'});
+            });
+        }
+
+    }
 })(jQuery)
 const certificates = {
     submit: function ($obj) {
@@ -74,9 +167,9 @@ const certificates = {
                 });
         }
     },
-    deleteCert:function ($obj,$id){
+    deleteCert: function ($obj, $id) {
         $($obj).button('loading');
-        let url = baseUrl +'dashboard/certificates/destroy/'+$id;
+        let url = baseUrl + 'dashboard/certificates/destroy/' + $id;
         $.customConfirm('Confirmación!', '¿Realmente desea borrar este registro?', function () {
             axios.get(url)
                 .then((response) => {
@@ -85,19 +178,19 @@ const certificates = {
                             $.customConfirmNoCancel('Confirmación!', response.data.msg, function () {
                                 $($obj).button('reset');
                                 window.location.href = response.data.redirect;
-                            }, true, 'ok',true);
+                            }, true, 'ok', true);
                         } else {
                             $($obj).button('reset');
-                            $.errorAlert(response.data.msg,true);
+                            $.errorAlert(response.data.msg, true);
                         }
                     }
                 })
                 .catch(error => {
                     $($obj).button('reset');
-                    $.errorAlert('Error del servidor, por favor contacte al administrador del sistema',true);
+                    $.errorAlert('Error del servidor, por favor contacte al administrador del sistema', true);
                     console.log(error.response)
                 });
-        }, true, 'alert',true,function (){
+        }, true, 'alert', true, function () {
             $($obj).button('reset');
         });
     },
