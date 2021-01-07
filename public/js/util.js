@@ -139,7 +139,7 @@ registerNow.addEventListener('click', (e) => {
     formRegister.classList.add('active');
     body.classList.add('activeRegister');
 })
-irFormCode.forEach((item, index) => {
+/*irFormCode.forEach((item, index) => {
     item.addEventListener('click', (e) => {
         formLogin.classList.add('inactive');
         formRegister.classList.remove('active')
@@ -147,5 +147,5 @@ irFormCode.forEach((item, index) => {
         formCode.classList.add('active');
         body.classList.remove('activeRegister');
     })
-})
+})*/
 
