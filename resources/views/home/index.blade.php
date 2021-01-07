@@ -66,7 +66,8 @@
                             <input name="terms_accepted" id="terms_accepted" type="checkbox" class="campo"
                                    data-rule-required="true"
                                    style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
-                            <label for="terms_accepted"><span class="checkbox"></span>Acepto el tratamiento de mis datos.</label>
+                            <label for="terms_accepted"><span class="checkbox"></span>Acepto el tratamiento de mis
+                                datos.</label>
                         </div>
                         <div class="contCampo W100">
                             <div class="space"></div>
@@ -109,7 +110,8 @@
                         </div>
 
                         <div class="contCampo W50" style="display: block; margin: 1vw auto 1vw">
-                            <button onclick="home.validateCredentialsStore(this);" type="button" class="btnGeneral irFormCode"
+                            <button onclick="home.validateCredentialsStore(this);" type="button"
+                                    class="btnGeneral irFormCode"
                                     data-loading-text="<i style='font-size:inherit' class='fas fa-spinner fa-pulse'></i> INGRESANDO...">
                                 INGRESAR
                             </button>
@@ -124,37 +126,39 @@
                     <form action="" class="register">
                         <h2>Regístrate para <br><b>verificar tu código</b></h2>
                         <div class="contCampo W50">
-                            <label for="optica2">Óptica</label>
+                            <label for="store">Óptica</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconOptica.svg'))}}" alt="Icon Óptica">
                             </span>
-                            <input name="optica2" id="optica2" type="text" class="campo"
+                            <input name="store" id="store" type="text" class="campo"
                                    data-rule-required="true" data-msg-required="El campo óptica es requerido">
                         </div>
                         <div class="contCampo W50">
-                            <label for="NIT2">NIT (Este de será tu usurio)</label>
+                            <label for="nit">NIT (Este de será tu usurio)</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconOptica.svg'))}}" alt="Icon NIT">
                             </span>
-                            <input name="NIT2" id="NIT2" type="text" class="campo"
+                            <input name="nit" id="nit" type="text" class="campo"
                                    data-rule-required="true" data-msg-required="El campo NIT es requerido">
                         </div>
 
                         <div class="contCampo W50">
-                            <label for="password2">Contraseña</label>
+                            <label for="password">Contraseña</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Contraseña">
                             </span>
-                            <input name="password2" id="password2" type="password" class="campo"
+                            <input name="password" id="password_r" type="password" class="campo"
                                    data-rule-required="true" data-msg-required="El campo contraseña es requerido">
                         </div>
                         <div class="contCampo W50">
-                            <label for="passwordVeri2">Verificación Contraseña</label>
+                            <label for="password_ver">Verificación Contraseña</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Contraseña">
                             </span>
-                            <input name="passwordVeri2" id="passwordVeri2" type="password" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo de verificación es requerido">
+                            <input name="password_ver" id="password_ver" type="password" class="campo"
+                                   data-rule-required="true" data-msg-required="El campo de verificación es requerido"
+                                   data-rule-equalTo="#password_r"
+                                   data-msg-equalTo="la contraseña debe coincidir">
                         </div>
 
                         <div class="contCampo W100">
@@ -162,64 +166,65 @@
                         </div>
 
                         <div class="contCampo W50">
-                            <label for="name2">Nombre</label>
+                            <label for="name">Nombre</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconName.svg'))}}" alt="Icon Nombre">
                             </span>
-                            <input name="name2" id="name2" type="text" class="campo"
+                            <input name="name" id="name" type="text" class="campo"
                                    data-rule-required="true" data-msg-required="El campo nombre es requerido">
                         </div>
                         <div class="contCampo W50">
-                            <label for="last_name2">Apellido</label>
+                            <label for="lastname">Apellido</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconName2.svg'))}}" alt="Icon Apellido">
                             </span>
-                            <input name="last_name2" id="last_name2" type="text" class="campo"
+                            <input name="lastname" id="lastname" type="text" class="campo"
                                    data-rule-required="true" data-msg-required="El campo apellido es requerido">
                         </div>
 
                         <div class="contCampo W50">
-                            <label for="phone2">Teléfono</label>
+                            <label for="phone">Teléfono</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconPhone.svg'))}}" alt="Icon Teléfono">
                             </span>
-                            <input name="phone2" id="phone2" type="number" class="campo"
+                            <input name="phone" id="phone" type="number" class="campo"
                                    data-rule-required="true" data-msg-required="El campo teléfono es requerido">
                         </div>
                         <div class="contCampo W50">
-                            <label for="email2">E-mail</label>
+                            <label for="email">E-mail</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconMail.svg'))}}" alt="Icon E-mail">
                             </span>
-                            <input name="email2" id="email2" type="text" class="campo"
+                            <input name="email" id="email" type="text" class="campo"
                                    data-rule-required="true" data-msg-required="El campo e-mail es requerido">
                         </div>
 
                         <div class="contCampo W50">
-                            <label for="ciudad2">Ciudad</label>
+                            <label for="city">Ciudad</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Icon Ciudad">
                             </span>
-                            <input name="ciudad2" id="ciudad2" type="text" class="campo"
+                            <input name="city" id="city" type="text" class="campo"
                                    data-rule-required="true" data-msg-required="El campo ciudad es requerido">
                         </div>
                         <div class="contCampo W50">
-                            <label for="direccion2">Dirección</label>
+                            <label for="address">Dirección</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Icon Direccion2">
                             </span>
-                            <input name="direccion2" id="direccion2" type="text" class="campo"
+                            <input name="address" id="address" type="text" class="campo"
                                    data-rule-required="true" data-msg-required="El campo direccion2 es requerido">
                         </div>
 
                         <div class="contCampo W50">
-                            <input name="tyc2" id="tyc2" type="checkbox" class="campo"
+                            <input name="terms_accepted" id="terms_accepted_r" type="checkbox" class="campo"
                                    data-rule-required="true"
                                    style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
-                            <label for="tyc2"><span class="checkbox"></span>Acepto el tratamiento de mis datos.</label>
+                            <label for="terms_accepted_r"><span class="checkbox"></span>Acepto el tratamiento de mis
+                                datos.</label>
                         </div>
                         <div class="contCampo W50">
-                            <button type="button" class="btnGeneral irFormCode"
+                            <button onclick="home.registerStore(this);" type="button" class="btnGeneral irFormCode"
                                     data-loading-text="<i style='font-size:inherit' class='fas fa-spinner fa-pulse'></i> VALIDANDO...">
                                 REGISTRARME
                             </button>
@@ -227,30 +232,29 @@
                     </form>
 
                     <form action="" class="code">
+                        <input type="hidden" name="person_id" id="person_id" value="0">
                         <h3>
-                            <span style="font-size: 1.5em; color:var(--colorTema1);">Hola, nombredeusuario.</span> Tus
+                            <span id="usr_name_r" style="font-size: 1.5em; color:var(--colorTema1);"></span> Tus
                             datos son:
-                            <span style="font-size: 1em;">EMPRESA: ÓPTICA PARA VER</span>
-                            <span style="font-size: 1em;">NIT: 12343434</span>
+                            <span id="str_name_r" style="font-size: 1em;"></span>
+                            <span id="nit_r" style="font-size: 1em;"></span>
                         </h3>
                         <h4>
                             <span style="text-transform: uppercase">Ya puedes proceder a la validación</span>
                             Ingresa el número de certificado aquí:
                         </h4>
                         <div class="contCampo W50" style="display: block; margin: auto;">
-                            <input name="codigo4" id="codigo4" type="text" class="campo codigo"
-                                   data-rule-required="true" data-msg-required="El campo email es requerido"
-                                   data-rule-email="true" data-msg-email="El campo email es requerido"
+                            <input name="code" id="codigo4" type="text" class="campo codigo"
+                                   data-rule-required="true" data-msg-required="El campo codigo es requerido"
                                    placeholder="CODIGO">
                         </div>
                         <div class="contCampo W50" style="display: block; margin: auto;">
-                            <button type="button" class="btnGeneral"
+                            <button onclick="home.validateCodeStore(this);" type="button" class="btnGeneral"
                                     data-loading-text="<i style='font-size:inherit' class='fas fa-spinner fa-pulse'></i> VALIDANDO...">
                                 VALIDAR
                             </button>
                         </div>
                     </form>
-
                 </div>
                 <div class="contImg">
                     <div class="imgBackground">
@@ -286,6 +290,6 @@
 @endsection
 
 @section('scripts')
-<script type="text/javascript" src="{{asset('js/views/home.js')}}"></script>
+    <script type="text/javascript" src="{{asset('js/views/home.js')}}"></script>
 @endsection
 
