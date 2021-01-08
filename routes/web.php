@@ -13,7 +13,17 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', '\App\Http\Controllers\Home\HomeController@index');
+Route::get('/', '\App\Http\Controllers\Home\HomeController@index')->name('home');
+
+Route::post('/home/validateCodeClient','\App\Http\Controllers\Home\HomeController@validateCodeClient')
+    ->name('home.validate.client');
+Route::post('/home/validateCredentialsStore','\App\Http\Controllers\Home\HomeController@validateCredentialsStore')
+    ->name('home.validate.credentials.store');
+Route::post('/home/registerStore','\App\Http\Controllers\Home\HomeController@registerStore')
+    ->name('home.validate.register.store');
+Route::post('/home/validateCodeStore/{person_id}','\App\Http\Controllers\Home\HomeController@validateCodeStore')
+    ->name('home.validate.code.store');
+
 require_once ('dashboard/dashboard.php');
 require_once ('dashboard/products.php');
 require_once ('dashboard/certificates.php');
