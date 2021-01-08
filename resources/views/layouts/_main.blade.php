@@ -30,6 +30,7 @@
     @yield('content')
 </div>
 <footer id="footer" class="footer sectionFullWidth dark">
+    <p class="textBox" >Copyright ©️ 2021 Essilor Colombia - Todos los derechos reservados | <a href="/dashboard" class="linkGeneral" style="font-size: 1em;">Admin</a> </p>
 </footer>
 </body>
 <script src="{{ asset('js/app.js') }}"></script>

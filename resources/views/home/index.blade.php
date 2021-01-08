@@ -13,7 +13,7 @@
 @endsection
 
 @section('content')
-    <section class="sectionFullScreen">
+    <section class="sectionFullScreen" style="overflow: auto;">
         <span class="contIconGoBack actionGoBack"><span class="iconClose"></span><span class="iconBack"></span></span>
         <div class="sectionLeft">{{--Lado B--}}
             <div class="content W100">

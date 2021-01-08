@@ -416,10 +416,18 @@ End Form
     overflow: hidden;
     position: absolute;
     height: 100%;
-    min-height: 45vw;
+    min-height: 30vw;
     top: 0;
     cursor: pointer;
     transition: .4s ease width;
+}
+.activeForm .sectionLeft, .activeForm .sectionRight {
+    min-height: 48vw;
+}
+@media only screen and (max-height: 50vw ) {
+    .activeForm .sectionLeft, .activeForm .sectionRight {
+        min-height: 51vw;
+    }
 }
 .sectionLeft {
     left: 0;
@@ -705,6 +713,15 @@ section.contPopUp .btnGeneral {
     margin: calc(var(--headerH) / 2) auto 0;
     max-width: 200px;
 }
+footer#footer.footer {
+    min-height: var(--headerH);
+    background: #212122;
+    box-sizing: border-box;
+    padding: calc(var(--headerH) / 2);
+    display: flex;
+    align-items: center;
+}
+
 @media only screen and (min-width: 1366px ) {
     section.contPopUp .contLogoPopUp {
         width: 8vw;
