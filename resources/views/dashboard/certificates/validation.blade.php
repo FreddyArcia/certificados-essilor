@@ -6,10 +6,10 @@
 
 @section('content')
     <h1 class="h3 mb-4 text-gray-800">Certificados</h1>
-    <p class="mb-4">Aqui podra validar los codigos cargados hasta el momento.</p>
+    <p class="mb-4">Aquí podrá validar los códigos cargados hasta el momento.</p>
     <div class="card shadow mb-4">
         <div class="card-header py-3">
-            <h6 class="m-0 font-weight-bold text-primary">Codigos</h6>
+            <h6 class="m-0 font-weight-bold text-primary">Códigos</h6>
         </div>
         <div class="card-body">
             <div class="table-responsive">

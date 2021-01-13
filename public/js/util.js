@@ -7,7 +7,9 @@ const sectionRightContImg = document.querySelector('.sectionRight .contImg');
 const formLogin = document.querySelector('form.login');
 const formRegister = document.querySelector('form.register');
 const formCode = document.querySelector('form.code');
-const registerNow = document.querySelector('.registerNow');
+const formRecuperaPass = document.querySelector('form.recuperaPass');
+const registerNow = document.querySelectorAll('.registerNow');
+const irRecuperaPass = document.querySelector('.irRecuperaPass');
 const irFormCode = document.querySelectorAll('.irFormCode');
 
 const actionGoBack = document.querySelector('.actionGoBack');
@@ -129,19 +131,29 @@ function resetAllAction() {
     formLogin.classList.remove('inactive');
     formRegister.classList.remove('inactive');
     formRegister.classList.remove('active');
+    formRecuperaPass.classList.remove('inactive');
+    formRecuperaPass.classList.remove('active');
     formCode.classList.remove('active');
 }
 
 actionGoBack.addEventListener('click', (e) => {
     resetAllAction()
 })
-
-registerNow.addEventListener('click', (e) => {
-    formLogin.classList.add('inactive');
-    formRegister.classList.add('active');
-    body.classList.add('activeRegister');
+registerNow.forEach((item, index) => {
+    item.addEventListener('click', (e) => {
+        formLogin.classList.add('inactive');
+        formRegister.classList.add('active');
+        body.classList.add('activeRegister');
+        formRecuperaPass.classList.remove('active');
+        formRecuperaPass.classList.add('inactive');
+    })
 })
-/*irFormCode.forEach((item, index) => {
+irRecuperaPass.addEventListener('click', (e) => {
+    formLogin.classList.add('inactive');
+    formRecuperaPass.classList.add('active');
+})
+/*
+irFormCode.forEach((item, index) => {
     item.addEventListener('click', (e) => {
         formLogin.classList.add('inactive');
         formRegister.classList.remove('active')

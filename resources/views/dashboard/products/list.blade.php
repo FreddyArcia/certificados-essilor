@@ -6,7 +6,7 @@
 
 @section('content')
     <h1 class="h3 mb-4 text-gray-800">Productos</h1>
-    <p class="mb-4">Aqui podra ver los productos creados</p>
+    <p class="mb-4">Aquí podrá ver los productos creados.</p>
     <div class="card shadow mb-4">
         <div class="card-body">
             <div class="table-responsive">

@@ -6,7 +6,7 @@
 
 @section('content')
     <h1 class="h3 mb-4 text-gray-800">Crear Productos</h1>
-    <p class="mb-4">Aqui podra crear productos, los cuales podran ser asociados a codigos para verificacion</p>
+    <p class="mb-4">Aquí podrá crear productos, los cuales podrán ser asociados a códigos para verificación.</p>
     <div class="card shadow mb-4">
         <div class="card-body">
             <form novalidate class="col-4">

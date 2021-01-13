@@ -6,11 +6,11 @@
 
 @section('content')
     <h1 class="h3 mb-4 text-gray-800">Carga de Codigos</h1>
-    <p class="mb-4">Aqui podra hacer carga masiva de los codigos</p>
+    <p class="mb-4">Aquí podrá hacer carga masiva de los códigos.</p>
     <div class="card shadow mb-4">
         <div class="card-body">
             <div id="resumable-error" class="alert alert-danger" role="alert" style="display: none">
-               Resumable js no es compatible con este navegador
+               Resumable js no es compatible con este navegador.
             </div>
             <div id="resumable-success" class="alert alert-success" role="alert" style="display: none">
             </div>

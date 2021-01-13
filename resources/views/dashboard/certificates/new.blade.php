@@ -6,14 +6,14 @@
 
 @section('content')
     <h1 class="h3 mb-4 text-gray-800">Crear Codigo</h1>
-    <p class="mb-4">Aqui podra crear codigos, los cuales podran ser validados por opticas o clientes finales</p>
+    <p class="mb-4">Aquí podrá crear códigos, los cuales podrán ser validados por ópticas o clientes finales.</p>
     <div class="card shadow mb-4">
         <div class="card-body">
             <form novalidate>
                 <input name="id" id="id" type="hidden" value="{{$code->id ?? 0}}">
                 <div class="form-row">
                     <div class="form-group col-4" >
-                        <label for="code">Codigo</label>
+                        <label for="code">Código</label>
                         <input name="code" id="code" class="form-control" data-rule-required="true"
                                data-msg-required="El campo nombre producto es requerido" value="{{$code->code ?? ''}}"
                                oninput="let p=this.selectionStart;this.value=this.value.toUpperCase();this.setSelectionRange(p, p);">

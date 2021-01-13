@@ -46,12 +46,26 @@
                                    data-rule-required="true" data-msg-required="El campo Apellido es requerido">
                         </div>
                         <div class="contCampo W50">
+                            <label for="dpot_city">Departamento</label>
+                            <span class="icon">
+                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Ciudad">
+                            </span>
+                            <select name="dpot_city" id="dpot_city" class="campo"
+                                    data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
+                                <option value="">Seleccione un departamento</option>
+                                <option value="">Bogotá</option>
+                            </select>
+                        </div>
+                        <div class="contCampo W50">
                             <label for="city">Ciudad</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Ciudad">
                             </span>
-                            <input name="city" id="city" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo documento es requerido">
+                            <select name="city" id="city" class="campo"
+                                    data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
+                                <option value="">Seleccione una ciudad</option>
+                                <option value="">Bogotá</option>
+                            </select>
                         </div>
                         <div class="contCampo W50">
                             <label for="email">E-mail</label>
@@ -62,7 +76,7 @@
                                    data-rule-required="true" data-msg-required="El campo email es requerido"
                                    data-rule-email="true" data-msg-email="El campo email es requerido">
                         </div>
-                        <div class="contCampo W100">
+                        <div class="contCampo W50" style="    vertical-align: bottom;">
                             <input name="terms_accepted" id="terms_accepted" type="checkbox" class="campo"
                                    data-rule-required="true"
                                    style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
@@ -74,8 +88,8 @@
                         </div>
                         <div class="contCampo W50" style="vertical-align: middle">
                             <input name="code" id="code" type="text" class="campo codigo"
-                                   data-rule-required="true" data-msg-required="El campo codigo es requerido"
-                                   placeholder="CODIGO">
+                                   data-rule-required="true" data-msg-required="El campo código es requerido"
+                                   placeholder="CÓDIGO">
                         </div>
                         <div class="contCampo W50" style="vertical-align: middle">
                             <button onclick="home.submitClientForm(this);" type="button" class="btnGeneral"
@@ -90,6 +104,30 @@
         <div class="sectionRight"> {{--Lado A--}}
             <div class="content W100">
                 <div class="contForm">
+                    <form novalidate class="recuperaPass">
+                        <h2><b>Recuperar</b> <br>mi contraseña</h2>
+                        <div class="contCampo W60" style="display: block;margin: auto;">
+                            <label for="mail">Correo</label>
+                            <span class="icon">
+                                <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Apellido">
+                            </span>
+                            <input name="email" id="email" type="password" class="campo"
+                                   data-rule-required="true" data-msg-required="El campo password es requerido">
+                        </div>
+
+                        <div class="contCampo W50" style="display: block; margin: 1vw auto 1vw">
+                            <button onclick="home.validateCredentialsStore(this);" type="button"
+                                    class="btnGeneral irFormCode"
+                                    data-loading-text="<i style='font-size:inherit' class='fas fa-spinner fa-pulse'></i> Validando...">
+                                Validar
+                            </button>
+                        </div>
+
+                        <div class="contCampo W100">
+                            <label style="text-align: center;">¿Aún no estás registrado? <a
+                                    class="linkGeneral registerNow">Haz clic aquí </a></label>
+                        </div>
+                    </form>
                     <form novalidate class="login">
                         <h2><b>Inicia sesión</b> <br>para verificar</h2>
                         <div class="contCampo W60" style="display: block;margin: auto;">
@@ -121,10 +159,23 @@
                             <label style="text-align: center;">¿Aún no estás registrado? <a
                                     class="linkGeneral registerNow">Haz clic aquí </a></label>
                         </div>
+                        <div class="contCampo W100">
+                            <label style="text-align: center;">¿Olvidó su contraseña? <a
+                                    class="linkGeneral irRecuperaPass">Haz clic aquí </a></label>
+                        </div>
                     </form>
 
                     <form action="" class="register">
                         <h2>Regístrate para <br><b>verificar tu código</b></h2>
+                        <div class="contCampo W50">
+                            <label for="nit">NIT (Este de será tu usuraio)</label>
+                            <span class="icon">
+                                <img src="{{asset(url('img/home/iconOptica.svg'))}}" alt="Icon NIT">
+                            </span>
+                            <input name="nit" id="nit" type="text" class="campo"
+                                   data-rule-required="true" data-msg-required="El campo NIT es requerido" placeholder="NIT sin digito de verificación ">
+                        </div>
+
                         <div class="contCampo W50">
                             <label for="store">Óptica</label>
                             <span class="icon">
@@ -132,14 +183,6 @@
                             </span>
                             <input name="store" id="store" type="text" class="campo"
                                    data-rule-required="true" data-msg-required="El campo óptica es requerido">
-                        </div>
-                        <div class="contCampo W50">
-                            <label for="nit">NIT (Este de será tu usurio)</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconOptica.svg'))}}" alt="Icon NIT">
-                            </span>
-                            <input name="nit" id="nit" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo NIT es requerido">
                         </div>
 
                         <div class="contCampo W50">
@@ -183,12 +226,21 @@
                         </div>
 
                         <div class="contCampo W50">
-                            <label for="phone">Teléfono</label>
+                            <label for="phone">Teléfono Fijo</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconPhone.svg'))}}" alt="Icon Teléfono">
                             </span>
                             <input name="phone" id="phone" type="number" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo teléfono es requerido">
+                                   data-rule-required="true" data-msg-required="El campo teléfono fijo es requerido">
+                        </div>
+
+                        <div class="contCampo W50">
+                            <label for="phone_cel">Teléfono Celular</label>
+                            <span class="icon">
+                                <img src="{{asset(url('img/home/iconPhone.svg'))}}" alt="Icon Teléfono">
+                            </span>
+                            <input name="phone_cel" id="phone_cel" type="number" class="campo"
+                                   data-rule-required="true" data-msg-required="El campo teléfono celular es requerido">
                         </div>
                         <div class="contCampo W50">
                             <label for="email">E-mail</label>
@@ -200,12 +252,34 @@
                         </div>
 
                         <div class="contCampo W50">
+                            <label for="conf_email">Confirmar E-mail</label>
+                            <span class="icon">
+                                <img src="{{asset(url('img/home/iconMail.svg'))}}" alt="Icon E-mail">
+                            </span>
+                            <input name="conf_email" id="conf_email" type="text" class="campo"
+                                   data-rule-required="true" data-msg-required="El campo de confirmar e-mail es requerido">
+                        </div>
+                        <div class="contCampo W50">
+                            <label for="dpot_city">Departamento</label>
+                            <span class="icon">
+                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Ciudad">
+                            </span>
+                            <select name="dpot_city" id="dpot_city" class="campo"
+                                    data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
+                                <option value="">Seleccione un departamento</option>
+                                <option value="">Bogotá</option>
+                            </select>
+                        </div>
+                        <div class="contCampo W50">
                             <label for="city">Ciudad</label>
                             <span class="icon">
-                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Icon Ciudad">
+                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Ciudad">
                             </span>
-                            <input name="city" id="city" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo ciudad es requerido">
+                            <select name="city" id="city" class="campo"
+                                    data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
+                                <option value="">Seleccione una ciudad</option>
+                                <option value="">Bogotá</option>
+                            </select>
                         </div>
                         <div class="contCampo W50">
                             <label for="address">Dirección</label>
@@ -216,7 +290,7 @@
                                    data-rule-required="true" data-msg-required="El campo direccion2 es requerido">
                         </div>
 
-                        <div class="contCampo W50">
+                        <div class="contCampo W50" style="    vertical-align: bottom;">
                             <input name="terms_accepted" id="terms_accepted_r" type="checkbox" class="campo"
                                    data-rule-required="true"
                                    style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
@@ -245,8 +319,8 @@
                         </h4>
                         <div class="contCampo W50" style="display: block; margin: auto;">
                             <input name="code" id="codigo4" type="text" class="campo codigo"
-                                   data-rule-required="true" data-msg-required="El campo codigo es requerido"
-                                   placeholder="CODIGO">
+                                   data-rule-required="true" data-msg-required="El campo código es requerido"
+                                   placeholder="CÓDIGO">
                         </div>
                         <div class="contCampo W50" style="display: block; margin: auto;">
                             <button onclick="home.validateCodeStore(this);" type="button" class="btnGeneral"

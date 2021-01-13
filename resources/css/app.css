@@ -18,7 +18,7 @@ Builder
     --shadowNo: 0 0 0px rgba(0,0,0,.1), 0 0px 0px rgba(0,0,0,.1);
     --shadowGeneral: 0 0 30px rgba(0,0,0,.1), 0 3px 6px rgba(0,0,0,.1);
     --border: 1px solid;
-    --fontSizenP:1.6vw;
+    --fontSizenP:1.3vw;
 }
 * {list-style: none;outline-style: none;font-family: var(--font1);text-decoration: none;margin:0;padding: 0;border-width: 0;line-height: 1.1;vertical-align: baseline;box-sizing: border-box;font-size: 0;color:var(--colorTema2);}
 br {font-size: 1em;}
@@ -79,7 +79,7 @@ header {height: var(--headerH);z-index: 200;}
 footer {z-index: 100;}
 a {font-size: var(--fontSizenP);}
 h1 {font-size: 70px;}
-h2{font-size: 3vw;line-height: 1.3;margin-bottom: 1vw;}
+h2{font-size: 2.5vw;line-height: 1.3;margin-bottom: 1vw;}
 h3 {font-size: 2.0vw;font-weight: 500;margin-bottom: 1vw;line-height: 1.4;}
 h4 {font-size: 1.6vw;line-height: 1.2;}
 h5 {font-size: 20px;}
@@ -236,7 +236,7 @@ form .contCampo p span:hover {
     opacity: .8;
 }
 .contCampo label {
-    font-size: 1.2vw;
+    font-size: 1vw;
     opacity: .8;
     margin-left: 1vw;
 }
@@ -276,18 +276,22 @@ form .contCampo p span:hover {
 }
 .campo {
     font-size: 1.3vw;
-    height: 3.4vw;
+    height: 3vw;
     width: calc(100% - 2vw);
     border-bottom: .2vw solid var(--colorTema1);
     padding: 0 0 0 3vw;
     margin-left: 1vw;
     color: var(--colorTema2);
 }
+select.campo {
+    padding-left: 2.85vw;
+}
 .contCampo span.icon {
     width: 2vw;
     margin-left: 1vw;
     margin-bottom: -2.8vw;
     margin-top: 0.5vw;
+    z-index: 2;
 }
 form p.small {
     font-size: 1.7vw;
@@ -319,25 +323,32 @@ form.login {
     transition: .4s ease;
     opacity: 1;
 }
-form.login.inactive, form.register.inactive {
+form.login.inactive, form.register.inactive, form.recuperaPass.inactive {
     transform: translateX(50vw);
     opacity: 0;
 }
-form.register, form.code {
+form.register, form.code, form.recuperaPass {
     position: absolute;
     z-index: 2;
     transform: translateX(-50vw);
     transition: .4s ease;
     opacity: 0;
 }
-form.register.active, form.code.active {
+form.register {
+    top: 0;
+    height: 100%;
+    padding: 2vw 0;
+    overflow: auto;
+}
+form.register.active, form.code.active, form.recuperaPass.active {
     transform: translateX(0vw);
     opacity: 1;
 }
 
 .sectionRight .contForm::after {
     content: '';
-    height: 48.5%;
+    /*height: 43%;*/
+    height: 24vw;
     width: 100%;
     position: absolute;
     top: 0;
@@ -422,11 +433,12 @@ End Form
     transition: .4s ease width;
 }
 .activeForm .sectionLeft, .activeForm .sectionRight {
-    min-height: 48vw;
+    /*min-height: 48vw;*/
+    min-height: auto;
 }
 @media only screen and (max-height: 50vw ) {
     .activeForm .sectionLeft, .activeForm .sectionRight {
-        min-height: 51vw;
+        /*min-height: 51vw;*/
     }
 }
 .sectionLeft {
@@ -717,7 +729,7 @@ footer#footer.footer {
     min-height: var(--headerH);
     background: #212122;
     box-sizing: border-box;
-    padding: calc(var(--headerH) / 2);
+    padding: calc(var(--headerH) / 3);
     display: flex;
     align-items: center;
 }
@@ -739,7 +751,7 @@ footer#footer.footer {
         margin-bottom: 2.5vw;
     }
     .sectionRight .contForm::after {
-        height: 46%;
+        /*height: 46%;*/
     }
     .contCampo label {
         font-size: 1vw;
@@ -890,5 +902,8 @@ footer#footer.footer {
     }
     #header > div h3 b {
         line-height: 1;
+    }
+    .sectionRight .contForm::after {
+        height: 97vw;
     }
 }
