@@ -293,6 +293,30 @@ select.campo {
     margin-top: 0.5vw;
     z-index: 2;
 }
+span.passwordEye {
+    position: absolute;
+    bottom: 1.1vw;
+    height: 3vw;
+    width: 3vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    right: 1vw;
+}
+span.passwordEye img {
+    position: absolute;
+    height: 50%;
+    object-fit: contain;
+    opacity: 0;
+    transition: .4s ease;
+}
+
+span.passwordEye img.inactive, span.passwordEye.active img.active {
+    opacity: 1;
+}
+span.passwordEye.active img.inactive {
+    opacity: 0;
+}
 form p.small {
     font-size: 1.7vw;
     line-height: 1;

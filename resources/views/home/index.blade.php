@@ -111,8 +111,9 @@
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Apellido">
                             </span>
-                            <input name="email" id="email" type="password" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo password es requerido">
+                            <input name="email" id="email" type="text" class="campo"
+                                   data-rule-required="true" data-msg-required="El campo email es requerido">
+
                         </div>
 
                         <div class="contCampo W50" style="display: block; margin: 1vw auto 1vw">
@@ -143,8 +144,12 @@
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Apellido">
                             </span>
-                            <input name="password" id="password" type="password" class="campo"
+                            <input name="password" id="password" type="password" class="campo passwordChangeEye"
                                    data-rule-required="true" data-msg-required="El campo password es requerido">
+                            <span class="passwordEye">
+                                <img class="active" src="img/home/eye01.png" alt="">
+                                <img class="inactive" src="img/home/eye02.png" alt="">
+                            </span>
                         </div>
 
                         <div class="contCampo W50" style="display: block; margin: 1vw auto 1vw">
@@ -190,18 +195,26 @@
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Contraseña">
                             </span>
-                            <input name="password" id="password_r" type="password" class="campo"
+                            <input name="password" id="password_r" type="password" class="campo passwordChangeEye"
                                    data-rule-required="true" data-msg-required="El campo contraseña es requerido">
+                            <span class="passwordEye">
+                                <img class="active" src="img/home/eye01.png" alt="">
+                                <img class="inactive" src="img/home/eye02.png" alt="">
+                            </span>v
                         </div>
                         <div class="contCampo W50">
                             <label for="password_ver">Verificación Contraseña</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Contraseña">
                             </span>
-                            <input name="password_ver" id="password_ver" type="password" class="campo"
+                            <input name="password_ver" id="password_ver" type="password" class="campo passwordChangeEye"
                                    data-rule-required="true" data-msg-required="El campo de verificación es requerido"
                                    data-rule-equalTo="#password_r"
                                    data-msg-equalTo="la contraseña debe coincidir">
+                            <span class="passwordEye">
+                                <img class="active" src="img/home/eye01.png" alt="">
+                                <img class="inactive" src="img/home/eye02.png" alt="">
+                            </span>
                         </div>
 
                         <div class="contCampo W100">

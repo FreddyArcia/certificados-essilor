@@ -163,3 +163,20 @@ irFormCode.forEach((item, index) => {
     })
 })*/
 
+const passwordEye = document.querySelectorAll('.passwordEye');
+const inputPassword = document.querySelectorAll('input.passwordChangeEye');
+
+passwordEye.forEach((item, index) => {
+    item.addEventListener('click', (e) => {
+        passwordEye.forEach((x)=>{
+            x.classList.toggle('active');
+        });
+        inputPassword.forEach((x)=>{
+            if(x.type === "password"){
+                x.type = "text";
+            }else{
+                x.type = "password";
+            }
+        });
+    })
+});
