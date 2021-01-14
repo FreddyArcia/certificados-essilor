@@ -172,149 +172,160 @@
 
                     <form action="" class="register">
                         <h2>Regístrate para <br><b>verificar tu código</b></h2>
-                        <div class="contCampo W50">
-                            <label for="nit">NIT (Este de será tu usuraio)</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconOptica.svg'))}}" alt="Icon NIT">
-                            </span>
-                            <input name="nit" id="nit" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo NIT es requerido" placeholder="NIT sin digito de verificación ">
-                        </div>
+                        <div class="contWizard">
+                            <div class="wizard">
+                                <div class="contItem">
+                                    <div class="item">
+                                        <div class="contCampo W60" style="display: block;margin: auto;">>
+                                            <label for="nit">NIT (Este de será tu usuraio)</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconOptica.svg'))}}" alt="Icon NIT">
+                                            </span>
+                                            <input name="nit" id="nit" type="text" class="campo"
+                                                   data-rule-required="true" data-msg-required="El campo NIT es requerido" placeholder="NIT sin digito de verificación ">
+                                        </div>
 
-                        <div class="contCampo W50">
-                            <label for="store">Óptica</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconOptica.svg'))}}" alt="Icon Óptica">
-                            </span>
-                            <input name="store" id="store" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo óptica es requerido">
-                        </div>
+                                        <div class="contCampo W60" style="display: block;margin: auto;">>
+                                            <label for="store">Óptica</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconOptica.svg'))}}" alt="Icon Óptica">
+                                            </span>
+                                            <input name="store" id="store" type="text" class="campo"
+                                                   data-rule-required="true" data-msg-required="El campo óptica es requerido">
+                                        </div>
 
-                        <div class="contCampo W50">
-                            <label for="password">Contraseña</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Contraseña">
-                            </span>
-                            <input name="password" id="password_r" type="password" class="campo passwordChangeEye"
-                                   data-rule-required="true" data-msg-required="El campo contraseña es requerido">
-                            <span class="passwordEye">
-                                <img class="active" src="img/home/eye01.png" alt="">
-                                <img class="inactive" src="img/home/eye02.png" alt="">
-                            </span>v
-                        </div>
-                        <div class="contCampo W50">
-                            <label for="password_ver">Verificación Contraseña</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Contraseña">
-                            </span>
-                            <input name="password_ver" id="password_ver" type="password" class="campo passwordChangeEye"
-                                   data-rule-required="true" data-msg-required="El campo de verificación es requerido"
-                                   data-rule-equalTo="#password_r"
-                                   data-msg-equalTo="la contraseña debe coincidir">
-                            <span class="passwordEye">
-                                <img class="active" src="img/home/eye01.png" alt="">
-                                <img class="inactive" src="img/home/eye02.png" alt="">
-                            </span>
-                        </div>
+                                        <div class="contCampo W60" style="display: block;margin: auto;">>
+                                            <label for="password">Contraseña</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Contraseña">
+                                            </span>
+                                            <input name="password" id="password_r" type="password" class="campo passwordChangeEye"
+                                                   data-rule-required="true" data-msg-required="El campo contraseña es requerido">
+                                            <span class="passwordEye">
+                                                <img class="active" src="img/home/eye01.png" alt="">
+                                                <img class="inactive" src="img/home/eye02.png" alt="">
+                                            </span>
+                                        </div>
+                                        <div class="contCampo W60" style="display: block;margin: auto;">>
+                                            <label for="password_ver">Verificación Contraseña</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Contraseña">
+                                            </span>
+                                            <input name="password_ver" id="password_ver" type="password" class="campo passwordChangeEye"
+                                                   data-rule-required="true" data-msg-required="El campo de verificación es requerido"
+                                                   data-rule-equalTo="#password_r"
+                                                   data-msg-equalTo="la contraseña debe coincidir">
+                                            <span class="passwordEye">
+                                                <img class="active" src="img/home/eye01.png" alt="">
+                                                <img class="inactive" src="img/home/eye02.png" alt="">
+                                            </span>
+                                        </div>
+                                    </div>
 
-                        <div class="contCampo W100">
-                            <div class="space"></div>
-                        </div>
+                                    <div class="item">
+                                        <div class="contCampo W50">
+                                            <label for="name">Nombre</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconName.svg'))}}" alt="Icon Nombre">
+                                            </span>
+                                            <input name="name" id="name" type="text" class="campo"
+                                                   data-rule-required="true" data-msg-required="El campo nombre es requerido">
+                                        </div>
+                                        <div class="contCampo W50">
+                                            <label for="lastname">Apellido</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconName2.svg'))}}" alt="Icon Apellido">
+                                            </span>
+                                            <input name="lastname" id="lastname" type="text" class="campo"
+                                                   data-rule-required="true" data-msg-required="El campo apellido es requerido">
+                                        </div>
 
-                        <div class="contCampo W50">
-                            <label for="name">Nombre</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconName.svg'))}}" alt="Icon Nombre">
-                            </span>
-                            <input name="name" id="name" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo nombre es requerido">
-                        </div>
-                        <div class="contCampo W50">
-                            <label for="lastname">Apellido</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconName2.svg'))}}" alt="Icon Apellido">
-                            </span>
-                            <input name="lastname" id="lastname" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo apellido es requerido">
-                        </div>
+                                        <div class="contCampo W50">
+                                            <label for="phone">Teléfono Fijo</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconPhone.svg'))}}" alt="Icon Teléfono">
+                                            </span>
+                                            <input name="phone" id="phone" type="number" class="campo"
+                                                   data-rule-required="true" data-msg-required="El campo teléfono fijo es requerido">
+                                        </div>
 
-                        <div class="contCampo W50">
-                            <label for="phone">Teléfono Fijo</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconPhone.svg'))}}" alt="Icon Teléfono">
-                            </span>
-                            <input name="phone" id="phone" type="number" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo teléfono fijo es requerido">
-                        </div>
+                                        <div class="contCampo W50">
+                                            <label for="phone_cel">Teléfono Celular</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconPhone.svg'))}}" alt="Icon Teléfono">
+                                            </span>
+                                            <input name="phone_cel" id="phone_cel" type="number" class="campo"
+                                                   data-rule-required="true" data-msg-required="El campo teléfono celular es requerido">
+                                        </div>
+                                        <div class="contCampo W50">
+                                            <label for="email">E-mail</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconMail.svg'))}}" alt="Icon E-mail">
+                                            </span>
+                                            <input name="email" id="email" type="text" class="campo"
+                                                   data-rule-required="true" data-msg-required="El campo e-mail es requerido">
+                                        </div>
 
-                        <div class="contCampo W50">
-                            <label for="phone_cel">Teléfono Celular</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconPhone.svg'))}}" alt="Icon Teléfono">
-                            </span>
-                            <input name="phone_cel" id="phone_cel" type="number" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo teléfono celular es requerido">
-                        </div>
-                        <div class="contCampo W50">
-                            <label for="email">E-mail</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconMail.svg'))}}" alt="Icon E-mail">
-                            </span>
-                            <input name="email" id="email" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo e-mail es requerido">
-                        </div>
+                                        <div class="contCampo W50">
+                                            <label for="conf_email">Confirmar E-mail</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconMail.svg'))}}" alt="Icon E-mail">
+                                            </span>
+                                            <input name="conf_email" id="conf_email" type="text" class="campo"
+                                                   data-rule-required="true" data-msg-required="El campo de confirmar e-mail es requerido">
+                                        </div>
+                                        <div class="contCampo W50">
+                                            <label for="dpot_city">Departamento</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Ciudad">
+                                            </span>
+                                            <select name="dpot_city" id="dpot_city" class="campo"
+                                                    data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
+                                                <option value="">Seleccione un departamento</option>
+                                                <option value="">Bogotá</option>
+                                            </select>
+                                        </div>
+                                        <div class="contCampo W50">
+                                            <label for="city">Ciudad</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Ciudad">
+                                            </span>
+                                            <select name="city" id="city" class="campo"
+                                                    data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
+                                                <option value="">Seleccione una ciudad</option>
+                                                <option value="">Bogotá</option>
+                                            </select>
+                                        </div>
+                                        <div class="contCampo W50">
+                                            <label for="address">Dirección</label>
+                                            <span class="icon">
+                                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Icon Direccion2">
+                                            </span>
+                                            <input name="address" id="address" type="text" class="campo"
+                                                   data-rule-required="true" data-msg-required="El campo direccion2 es requerido">
+                                        </div>
 
-                        <div class="contCampo W50">
-                            <label for="conf_email">Confirmar E-mail</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconMail.svg'))}}" alt="Icon E-mail">
-                            </span>
-                            <input name="conf_email" id="conf_email" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo de confirmar e-mail es requerido">
-                        </div>
-                        <div class="contCampo W50">
-                            <label for="dpot_city">Departamento</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Ciudad">
-                            </span>
-                            <select name="dpot_city" id="dpot_city" class="campo"
-                                    data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
-                                <option value="">Seleccione un departamento</option>
-                                <option value="">Bogotá</option>
-                            </select>
-                        </div>
-                        <div class="contCampo W50">
-                            <label for="city">Ciudad</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Ciudad">
-                            </span>
-                            <select name="city" id="city" class="campo"
-                                    data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
-                                <option value="">Seleccione una ciudad</option>
-                                <option value="">Bogotá</option>
-                            </select>
-                        </div>
-                        <div class="contCampo W50">
-                            <label for="address">Dirección</label>
-                            <span class="icon">
-                                <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Icon Direccion2">
-                            </span>
-                            <input name="address" id="address" type="text" class="campo"
-                                   data-rule-required="true" data-msg-required="El campo direccion2 es requerido">
-                        </div>
-
-                        <div class="contCampo W50" style="    vertical-align: bottom;">
-                            <input name="terms_accepted" id="terms_accepted_r" type="checkbox" class="campo"
-                                   data-rule-required="true"
-                                   style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
-                            <label for="terms_accepted_r"><span class="checkbox"></span>Acepto el tratamiento de mis
-                                datos.</label>
-                        </div>
-                        <div class="contCampo W50">
-                            <button onclick="home.registerStore(this);" type="button" class="btnGeneral irFormCode"
-                                    data-loading-text="<i style='font-size:inherit' class='fas fa-spinner fa-pulse'></i> VALIDANDO...">
-                                REGISTRARME
-                            </button>
+                                        <div class="contCampo W50" style="    vertical-align: bottom;">
+                                            <input name="terms_accepted" id="terms_accepted_r" type="checkbox" class="campo"
+                                                   data-rule-required="true"
+                                                   style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
+                                            <label for="terms_accepted_r"><span class="checkbox"></span>Acepto el tratamiento de mis
+                                                datos.</label>
+                                        </div>
+                                        <div class="contCampo W50">
+                                            <button onclick="home.registerStore(this);" type="button" class="btnGeneral irFormCode"
+                                                    data-loading-text="<i style='font-size:inherit' class='fas fa-spinner fa-pulse'></i> VALIDANDO...">
+                                                REGISTRARME
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="contControls">
+                                    <div class="left"><span class="icon"></span></div>
+                                    <div class="dots"></div>
+                                    <div class="right"><span class="text icon"></span></div>
+                                </div>
+                            </div>
                         </div>
                     </form>
 

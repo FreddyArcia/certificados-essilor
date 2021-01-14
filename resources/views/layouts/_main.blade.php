@@ -15,6 +15,7 @@
     <meta name="keywords" content="@yield('keywords')">
     <base href="{!! URL::to('/').'/' !!}"/>
     <link href="{{ asset('css/app.css') }}" rel="stylesheet" type="text/css"/>
+    <link href="{{ asset('css/wizard.css') }}" rel="stylesheet" type="text/css"/>
 @yield('headers')
 </head>
 <body class="body" id="body">
@@ -35,5 +36,6 @@
 </body>
 <script src="{{ asset('js/app.js') }}"></script>
 <script src="{{ asset('js/util.js') }}"></script>
+<script src="{{ asset('js/wizard.js') }}"></script>
 @yield('scripts')
 </html>

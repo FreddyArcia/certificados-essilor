@@ -334,6 +334,9 @@ form h2 {
     font-weight: 300;
     margin-bottom: 3vw;
 }
+form.register h2 {
+    margin-bottom: 1vw;
+}
 .contCampo .btnGeneral {
     display: flex;
     margin: auto;
@@ -363,10 +366,10 @@ form.register, form.code, form.recuperaPass {
     opacity: 0;
 }
 form.register {
-    top: 0;
-    height: 100%;
-    padding: 2vw 0;
-    overflow: auto;
+    /*top: 0;*/
+    /*height: 100%;*/
+    /*padding: 2vw 0;*/
+    /*overflow: auto;*/
 }
 form.register.active, form.code.active, form.recuperaPass.active {
     transform: translateX(0vw);
@@ -380,7 +383,7 @@ form.register.active, form.code.active, form.recuperaPass.active {
     width: 100%;
     position: absolute;
     top: 0;
-    background: #f1f2f3;
+    /*background: #f1f2f3;*/
     transition: .4s ease;
     transform: rotate(45deg) translate(-10vw, -10vw);
     z-index: -1;
@@ -459,7 +462,6 @@ End Form
     height: 100%;
     min-height: 30vw;
     top: 0;
-    cursor: pointer;
     transition: .4s ease width;
 }
 .activeForm .sectionLeft, .activeForm .sectionRight {
@@ -517,6 +519,7 @@ End Form
 .contImg {
     z-index: 2;
     background: #ffffff;
+    cursor: pointer;
 }
 .imgBackground {
     position: absolute;
