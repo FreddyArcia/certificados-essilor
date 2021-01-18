@@ -222,7 +222,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="item">
+                                    <div class="item internalSteps inactive">
                                         <div class="contCampo W50">
                                             <label for="name">Nombre</label>
                                             <span class="icon">
@@ -258,11 +258,11 @@
                                                    data-rule-required="true" data-msg-required="El campo teléfono celular es requerido">
                                         </div>
                                         <div class="contCampo W50">
-                                            <label for="email">E-mail</label>
+                                            <label for="email_r">E-mail</label>
                                             <span class="icon">
                                                 <img src="{{asset(url('img/home/iconMail.svg'))}}" alt="Icon E-mail">
                                             </span>
-                                            <input name="email" id="email" type="text" class="campo"
+                                            <input name="email" id="email_r" type="text" class="campo"
                                                    data-rule-required="true" data-msg-required="El campo e-mail es requerido">
                                         </div>
 
@@ -272,7 +272,7 @@
                                                 <img src="{{asset(url('img/home/iconMail.svg'))}}" alt="Icon E-mail">
                                             </span>
                                             <input name="conf_email" id="conf_email" type="text" class="campo"
-                                                   data-rule-required="true" data-msg-required="El campo de confirmar e-mail es requerido">
+                                                   data-rule-required="true" data-rule-equalTo="#email_r" data-msg-required="El campo de confirmar e-mail es requerido">
                                         </div>
                                         <div class="contCampo W50">
                                             <label for="dpot_city">Departamento</label>
@@ -282,7 +282,7 @@
                                             <select name="dpot_city" id="dpot_city" class="campo"
                                                     data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
                                                 <option value="">Seleccione un departamento</option>
-                                                <option value="">Bogotá</option>
+                                                <option value="Bogota">Bogotá</option>
                                             </select>
                                         </div>
                                         <div class="contCampo W50">
@@ -293,7 +293,7 @@
                                             <select name="city" id="city" class="campo"
                                                     data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
                                                 <option value="">Seleccione una ciudad</option>
-                                                <option value="">Bogotá</option>
+                                                <option value="Bogota">Bogotá</option>
                                             </select>
                                         </div>
                                         <div class="contCampo W50">

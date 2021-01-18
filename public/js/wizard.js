@@ -41,8 +41,12 @@ dotWizard.forEach((item, index) => {//dots
     startWizard();
   })
 })
+
+const internalSteps = document.querySelector('.internalSteps');
+
 controlsLeft.addEventListener('click', (e) => {//back
   if(! (startingPoint <= 0)){startingPoint -= 1;
+    internalSteps.classList.add('inactive');
     startWizard();
   }
 })
@@ -51,6 +55,7 @@ controlsRight.addEventListener('click', (e) => {//next
     window.objValidator = window.form.validate();
     if (window.form.valid()) {
         if (!(startingPoint >= (itemLength - 1))) {
+            internalSteps.classList.remove('inactive');
             startingPoint += 1;
             startWizard();
         }
