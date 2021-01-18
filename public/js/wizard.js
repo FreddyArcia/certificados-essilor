@@ -47,7 +47,12 @@ controlsLeft.addEventListener('click', (e) => {//back
   }
 })
 controlsRight.addEventListener('click', (e) => {//next
-  if(! (startingPoint >= (itemLength - 1))){startingPoint += 1;
-    startWizard();
-  }
+    window.form = $(controlsRight.form);
+    window.objValidator = window.form.validate();
+    if (window.form.valid()) {
+        if (!(startingPoint >= (itemLength - 1))) {
+            startingPoint += 1;
+            startWizard();
+        }
+    }
 })

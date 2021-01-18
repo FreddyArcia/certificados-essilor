@@ -53,7 +53,7 @@
                             <select name="dpot_city" id="dpot_city" class="campo"
                                     data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
                                 <option value="">Seleccione un departamento</option>
-                                <option value="">Bogotá</option>
+                                <option value="Bogota">Bogotá</option>
                             </select>
                         </div>
                         <div class="contCampo W50">
@@ -64,7 +64,7 @@
                             <select name="city" id="city" class="campo"
                                     data-rule-required="true" data-msg-required="El campo Ciudad es requerido">
                                 <option value="">Seleccione una ciudad</option>
-                                <option value="">Bogotá</option>
+                                <option value="Bogota">Bogotá</option>
                             </select>
                         </div>
                         <div class="contCampo W50">
@@ -323,7 +323,7 @@
                                 <div class="contControls">
                                     <div class="left"><span class="icon"></span></div>
                                     <div class="dots"></div>
-                                    <div class="right"><span class="text icon"></span></div>
+                                    <button class="right" type="button"> <span class="text icon"></span> </button>
                                 </div>
                             </div>
                         </div>
