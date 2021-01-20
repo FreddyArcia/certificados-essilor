@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\ColombianDepartment;
 use App\Models\EssilorProduct;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
@@ -26,6 +27,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        view()->composer('home.index', function ($view) {
+            $view->with('departments', ColombianDepartment::all());
+        });
         view()->composer('dashboard.*', function ($view) {
             $view->with('user', Auth::user());
             $view->with('userLogged', Auth::check());

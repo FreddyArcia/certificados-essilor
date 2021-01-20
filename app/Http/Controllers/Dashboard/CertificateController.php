@@ -127,7 +127,7 @@ class CertificateController extends Controller
             $filepath = str_replace('\\', '',addslashes(storage_path($filename)));
             DB::connection()->disableQueryLog();
             $pdo = DB::connection()->getPdo();
-            $query = "LOAD DATA LOCAL INFILE  '/var/www/vhosts/transitionscolombia.com/httpdocs/produccion/2020/certificados/storage/app/upload/BD_CODES_ESSILOR.csv' REPLACE INTO TABLE codes CHARACTER SET latin1  FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n' (code,@essilor_product_id,@status,@created_at) set essilor_product_id = ".$request->only('essilor_product_id')['essilor_product_id']."; set status= 1; set created_at= 'date('Y-m-d H:i:s')'";
+            $query = "SET FOREIGN_KEY_CHECKS = 0; TRUNCATE table codes; SET FOREIGN_KEY_CHECKS = 1; set sql_log_bin=0; set unique_checks = 0; LOAD DATA LOCAL INFILE 'C:/Users/luisd/PhpstormProjects/certificados-essilor/storage/app/upload/BD_CODES_ESSILOR.csv' REPLACE INTO TABLE codes CHARACTER SET latin1  FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n' (code,@essilor_product_id,@status,@created_at) set essilor_product_id = ".$request->only('essilor_product_id')['essilor_product_id']."; set status= 1; set created_at= 'date('Y-m-d H:i:s')'";
             $x=$pdo->exec($query);
             return response()->json([
                 'msg' =>'Carga Completa',

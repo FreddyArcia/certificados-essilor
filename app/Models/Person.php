@@ -16,14 +16,18 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $id
  * @property string $name
  * @property string $lastname
- * @property string $city
  * @property string $email
  * @property string|null $phone
+ * @property string|null $cellphone
  * @property string|null $address
  * @property int $terms_accepted
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property int $colombian_department_id
+ * @property int $colombian_city_id
  * 
+ * @property ColombianCity $colombian_city
+ * @property ColombianDepartment $colombian_department
  * @property Collection|Store[] $stores
  * @property Collection|ValidatedCode[] $validated_codes
  *
@@ -34,18 +38,32 @@ class Person extends Model
 	protected $table = 'persons';
 
 	protected $casts = [
-		'terms_accepted' => 'int'
+		'terms_accepted' => 'int',
+		'colombian_department_id' => 'int',
+		'colombian_city_id' => 'int'
 	];
 
 	protected $fillable = [
 		'name',
 		'lastname',
-		'city',
 		'email',
 		'phone',
+		'cellphone',
 		'address',
-		'terms_accepted'
+		'terms_accepted',
+		'colombian_department_id',
+		'colombian_city_id'
 	];
+
+	public function colombian_city()
+	{
+		return $this->belongsTo(ColombianCity::class);
+	}
+
+	public function colombian_department()
+	{
+		return $this->belongsTo(ColombianDepartment::class);
+	}
 
 	public function stores()
 	{

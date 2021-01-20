@@ -42,6 +42,8 @@
  * Licensed under MIT (https://github.com/craftpip/jquery-confirm/blob/master/LICENSE)
  */
 
+/*! Select2 4.0.13 | https://github.com/select2/select2/blob/master/LICENSE.md */
+
 /**
  * @license
  * Lodash <https://lodash.com/>

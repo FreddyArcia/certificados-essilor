@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Home;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ForgotPassword;
 use App\Models\Code;
+use App\Models\ColombianCity;
 use App\Models\Person;
 use App\Models\Store;
 use App\Models\ValidatedCode;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 
 class HomeController extends Controller
 {
@@ -41,8 +44,10 @@ class HomeController extends Controller
                 $person_stored = Person::firstOrNew(array('email' => $person->email));
                 $person_stored->name = $person->name;
                 $person_stored->lastname = $person->lastname;
-                $person_stored->city = $person->city;
+                $person_stored->email = $person->email;
                 $person_stored->terms_accepted = $person->terms_accepted;
+                $person_stored->colombian_city_id = $person->colombian_city_id;
+                $person_stored->colombian_department_id = $person->colombian_department_id;
                 $person_stored->save();
 
                 $validated_code = new ValidatedCode();
@@ -90,8 +95,8 @@ class HomeController extends Controller
         $msg = '';
         $redirect = '';
         $credentials = $request->only('nit', 'password');
-        $person=null;
-        $store=null;
+        $person = null;
+        $store = null;
         try {
             $store = Store::where([['nit', $credentials['nit']], ['password', $credentials['password']]])->first();
             if ($store) {
@@ -138,10 +143,12 @@ class HomeController extends Controller
             $person_stored = Person::firstOrNew(array('email' => $person->email));
             $person_stored->name = $person->name;
             $person_stored->lastname = $person->lastname;
-            $person_stored->city = $person->city;
             $person_stored->terms_accepted = $person->terms_accepted;
             $person_stored->address = $person->address;
             $person_stored->phone = $person->phone;
+            $person_stored->cellphone = $person->cellphone;
+            $person_stored->colombian_department_id = $person->colombian_department_id;
+            $person_stored->colombian_city_id = $person->colombian_city_id;
             $person_stored->save();
 
 
@@ -223,6 +230,103 @@ class HomeController extends Controller
             'msg' => $msg,
             'error' => $error,
             'redirect' => $redirect
+        ]);
+    }
+
+    /**
+     * Metodo que las ciudades filtradas por departamento.
+     * @param int department_id
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function filterCities(int $department_id)
+    {
+        $error = false;
+        $msg = '';
+        $redirect = '';
+        $cities = '';
+        try {
+            $cities = ColombianCity::where('colombian_department_id', $department_id)
+                ->orderBy('city')
+                ->get();
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                return response()->json([
+                    'msg' => 'Error: ' . $e->getMessage(),
+                    'error' => true
+                ]);
+            } else {
+                return response()->json([
+                    'msg' => 'Error: ' . $e->getMessage(),
+                    'error' => true
+                ]);
+            }
+
+        } catch (\Exception $ex) {
+            $msg = $ex->getMessage();
+            $error = true;
+        }
+        return response()->json([
+            'msg' => $msg,
+            'error' => $error,
+            'redirect' => $redirect,
+            'cities' => $cities
+        ]);
+    }
+
+    /**
+     * Metodo que las ciudades filtradas por departamento.
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function recoverPassword(Request $request)
+    {
+        $error = false;
+        $msg = '';
+        $redirect = '';
+        $cities = '';
+        try {
+            $person = Person::where('email', $request->only('email')['email'])->first();
+            if ($person):
+                if ($person->stores()->exists()):
+                    $store=$person->stores()->first();
+                    $objMail = new \stdClass();
+                    $objMail->password = $store->password;
+                    $objMail->fullName = $person->name.' '.$person->lastname;
+                    $objMail->store = $store->store;
+                    $objMail->subject = 'Mensaje de recuperación de contraseña';
+                    Mail::to($person->email)->send(new ForgotPassword($objMail));
+                    $msg = 'Se ha enviado un mail al correo suministrado';
+                    $redirect = route('home');
+                else:
+                    $error=true;
+                    $msg = 'No encontramos este email en nuestros registros';
+                endif;
+            else:
+                $error=true;
+                $msg = 'No encontramos este email en nuestros registros';
+            endif;
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                return response()->json([
+                    'msg' => 'Error: ' . $e->getMessage(),
+                    'error' => true
+                ]);
+            } else {
+                return response()->json([
+                    'msg' => 'Error: ' . $e->getMessage(),
+                    'error' => true
+                ]);
+            }
+
+        } catch (\Exception $ex) {
+            $msg = $ex->getMessage();
+            $error = true;
+        }
+        return response()->json([
+            'msg' => $msg,
+            'error' => $error,
+            'redirect' => $redirect,
+            'cities' => $cities
         ]);
     }
 }

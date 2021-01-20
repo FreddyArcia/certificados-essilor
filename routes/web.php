@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', '\App\Http\Controllers\Home\HomeController@index')->name('home');
 
+Route::get('/filterCitiesByDepartment/{parent_id}', '\App\Http\Controllers\Home\HomeController@filterCities')->name('home.cityFilter');
+
 Route::post('/home/validateCodeClient','\App\Http\Controllers\Home\HomeController@validateCodeClient')
     ->name('home.validate.client');
 Route::post('/home/validateCredentialsStore','\App\Http\Controllers\Home\HomeController@validateCredentialsStore')
@@ -23,7 +25,8 @@ Route::post('/home/registerStore','\App\Http\Controllers\Home\HomeController@reg
     ->name('home.validate.register.store');
 Route::post('/home/validateCodeStore/{person_id}','\App\Http\Controllers\Home\HomeController@validateCodeStore')
     ->name('home.validate.code.store');
-
+Route::post('/home/recoverPassword','\App\Http\Controllers\Home\HomeController@recoverPassword')
+    ->name('home.recoverPassword');
 require_once ('dashboard/dashboard.php');
 require_once ('dashboard/products.php');
 require_once ('dashboard/certificates.php');

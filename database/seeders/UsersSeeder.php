@@ -25,6 +25,23 @@ class UsersSeeder extends Seeder
                 'email'=> 'admin@essilor.com',
                 'password'=>bcrypt('Essilor2021#'),
             ],
+            [
+                'name' => 'Andrea Morales',
+                'email'=> 'andrea.morales@essilor.com.co ',
+                'password'=>bcrypt('Andrea2021#'),
+            ],
+            [
+                'name' => 'Diana Zambrano',
+                'email'=> 'diana.zambrano@essilor.com.co',
+                'password'=>bcrypt('Diana2021#'),
+            ],
+            [
+                'name' => 'Monica Gomez',
+                'email'=> 'monicam.gomez@essilor.com.co',
+                'password'=>bcrypt('Monica2021#'),
+            ],
         ]);
     }
 }
+
+

@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
 @import "~jquery-confirm/dist/jquery-confirm.min.css";
+@import "~select2/dist/css/select2.min.css";
 /*----------------------------------------------------------
 Builder
 -----------------------------------------------------------*/
@@ -70,7 +71,7 @@ div.displayFlexFullS{width: 100%;min-height: 100vh;}
     max-width: 400px;
 }
 label.error {display: none !important;}
-input.error, select.error, textarea.error {border-color: #d50000 !important;}
+input.error, select.error, textarea.error, .select2.select2-container.select2-container--default.campo.error {border-color: #d50000 !important;}
 input[type="checkbox"].error ~ label span {border-color: #d50000;}
 
 /*Compositor*/
@@ -86,6 +87,7 @@ h6 {font-size: 14px;font-weight: 600;}
 p.p1,li, a, p{font-size: var(--fontSizenP);line-height: 1.4;}
 span {font-size: var(--fontSizenP);}
 label {font-size: var(--fontSizenP);}
+option {font-size: var(--fontSizenP);}
 
 /*@media only screen and (min-width: 1419px) {
     h2{font-size: 50px;line-height: 1.4;margin-bottom: 1vw;}
@@ -273,17 +275,33 @@ form .contCampo p span:hover {
 [type="checkbox"]:checked ~ label .checkbox::after {
     background-color: var(--colorTema1);
 }
-.campo {
+.campo, .campo .selection{
     font-size: 1.3vw;
     height: 3vw;
-    width: calc(100% - 2vw);
+    width: calc(100% - 2vw) !important;
     border-bottom: .2vw solid var(--colorTema1);
     padding: 0 0 0 3vw;
     margin-left: 1vw;
     color: var(--colorTema2);
 }
+.campo .selection {
+    width: 100% !important;
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    border: none;
+    display: flex;
+    align-items: center;
+}
+.campo .selection .select2-selection.select2-selection--single {
+    width: 100%;
+}
 select.campo {
     padding-left: 2.85vw;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
 }
 .contCampo span.icon {
     width: 2vw;
@@ -663,7 +681,14 @@ End Form
     border-bottom: 0;
     border-right: 0;
 }
-
+.select2-container--default .select2-selection--single {
+    border: unset !important;
+    border-radius: unset !important;
+}
+.select2-container .select2-selection--single .select2-selection__rendered {
+    padding-left: unset;
+    padding-right: unset;
+}
 section.contPopUp {
     display: flex;
     justify-content: center;
@@ -932,4 +957,5 @@ footer#footer.footer {
     .sectionRight .contForm::after {
         height: 97vw;
     }
+
 }

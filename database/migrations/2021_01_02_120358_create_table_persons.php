@@ -20,6 +20,7 @@ class CreateTablePersons extends Migration
             $table->string('city');
             $table->string('email');
             $table->string('phone')->nullable();
+            $table->string('cellphone')->nullable();
             $table->string('address')->nullable();
             $table->tinyInteger('terms_accepted');
             $table->timestamps();

@@ -31,6 +31,7 @@
         "jquery.easing": "^1.4.1",
         "moment": "^2.29.1",
         "moment-timezone": "^0.5.32",
-        "resumablejs": "^1.1.0"
+        "resumablejs": "^1.1.0",
+        "select2": "^4.0.13"
     }
 }
