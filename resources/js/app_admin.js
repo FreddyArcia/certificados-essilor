@@ -260,4 +260,17 @@ window.$.fn.dataTable.defaults.order= false;
         });
     }
     $('[rel=dataTable]').DataTable();
+    $("[rel=eye]").on('click', function(event) {
+        event.preventDefault();
+        let input=$(this).parent().parent().parent().children('input');
+        if($(input).attr("type") === "text"){
+            $(input).attr('type', 'password');
+            $(this).children('i').addClass( "fa-eye-slash" );
+            $(this).children('i').removeClass( "fa-eye" );
+        }else if($(input).attr("type") === "password"){
+            $(input).attr('type', 'text');
+            $(this).children('i').removeClass( "fa-eye-slash" );
+            $(this).children('i').addClass( "fa-eye" );
+        }
+    });
 }(jQuery));

@@ -141,16 +141,6 @@ window.objValidator = undefined;
     }
     $('.convertSelect2').select2();
     $('.select2-container').addClass('campo');
-    /**
-     * A Javascript module to loadeding/refreshing options of a select2 list box using ajax based on selection of another select2 list box.
-     *
-     * @url : https://gist.github.com/ajaxray/187e7c9a00666a7ffff52a8a69b8bf31
-     * @auther : Anis Uddin Ahmad <anis.programmer@gmail.com>
-     *
-     * Live demo - https://codepen.io/ajaxray/full/oBPbQe/
-     * w: http://ajaxray.com | t: @ajaxray
-     */
-
 
 }(jQuery));
 window.Select2Cascade = (function (window, $) {

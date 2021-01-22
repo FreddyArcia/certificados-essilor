@@ -72,6 +72,25 @@
                 </div>
             </div>
         </li>
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+        <!-- Nav Item - Pages Collapse Menu -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="{{str_contains(url()->current(), 'users')?url()->current():'#'}}" data-toggle="collapse" data-target="#Usuarios"
+               aria-expanded="{{str_contains(url()->current(), 'users')?'true':'false'}}" aria-controls="collapseUsuarios">
+                <i class="fas fa-fw fa-users"></i>
+                <span>Usuarios</span>
+            </a>
+            <div id="Usuarios" class="collapse {{str_contains(url()->current(), 'user')?'show':''}}" aria-labelledby="headingUsuarios" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Operaciones:</h6>
+                    <a class="collapse-item" href="{{route('dash.users.new')}}">Crear</a>
+                    <a class="collapse-item" href="{{route('dash.users')}}">Ver</a>
+                </div>
+            </div>
+        </li>
+
 
         <!-- Nav Item - Utilities Collapse Menu -->
         <li class="nav-item">

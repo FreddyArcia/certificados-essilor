@@ -20,54 +20,6 @@ class ProductsController extends Controller
     }
 
     /**
-     * Ajax Request.
-     *
-     * @param Request $request
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function getProducts(Request $request)
-    {
-        ## Read value
-        $draw = $request->get('draw');
-        $start = $request->get("start");
-        $rowperpage = $request->get("length"); // Rows display per page
-
-        $columnIndex_arr = $request->get('order');
-        $columnName_arr = $request->get('columns');
-        $order_arr = $request->get('order');
-        $search_arr = $request->get('search');
-        $columnIndex = 0;
-        if ($columnIndex_arr):
-            $columnIndex = $columnIndex_arr[0]['column']; // Column index
-        endif;
-        $columnName = $columnName_arr[$columnIndex]['data']; // Column name
-        $columnSortOrder = 'asc';
-        if ($order_arr):
-            $columnSortOrder = $order_arr[0]['dir']; // asc or desc
-        endif;
-        $searchValue = $search_arr['value']; // Search value
-
-        // Total records
-        $totalRecords = EssilorProduct::select('count(*) as allcount')->count();
-        $totalRecordswithFilter = EssilorProduct::select('count(*) as allcount')->where('product', 'like', '%' . $searchValue . '%')->count();
-
-        // Fetch records
-        $records = EssilorProduct::orderBy($columnName, $columnSortOrder)
-            ->where('essilor_products.product', 'like', '%' . $searchValue . '%')
-            ->select('essilor_products.*')
-            ->skip($start)
-            ->take($rowperpage)
-            ->get()
-            ->toArray();
-        return response()->json([
-            'draw' => intval($draw),
-            'iTotalRecords' => $totalRecords,
-            'iTotalDisplayRecords' => $totalRecordswithFilter,
-            'aaData' => $records
-        ]);
-    }
-
-    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View|\Illuminate\Http\Response

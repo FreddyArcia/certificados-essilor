@@ -30,4 +30,5 @@ Route::post('/home/recoverPassword','\App\Http\Controllers\Home\HomeController@r
 require_once ('dashboard/dashboard.php');
 require_once ('dashboard/products.php');
 require_once ('dashboard/certificates.php');
+require_once ('dashboard/users.php');
 require_once ('dashboard/reports.php');
