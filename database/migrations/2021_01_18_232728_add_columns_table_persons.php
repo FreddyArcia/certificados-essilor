@@ -23,6 +23,12 @@ class AddColumnsTablePersons extends Migration
                 ->references('id')
                 ->on('colombian_cities');
             $table->dropColumn('city');
+            $table->string('password')->nullable();
+            $table->unsignedBigInteger('store_id')->nullable();
+            $table->foreign('store_id')
+                ->references('id')
+                ->on('stores');
+
         });
     }
 
@@ -36,6 +42,7 @@ class AddColumnsTablePersons extends Migration
         Schema::table('persons', function (Blueprint $table) {
             $table->dropForeign(['colombian_city_id']);
             $table->dropForeign(['colombian_department_id']);
+            $table->dropForeign(['store_id']);
         });
     }
 }

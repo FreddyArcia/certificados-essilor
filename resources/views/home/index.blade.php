@@ -141,6 +141,15 @@
                                    data-rule-required="true" data-msg-required="El campo nombre es requerido">
                         </div>
                         <div class="contCampo W60" style="display: block;margin: auto;">
+                            <label for="mail">Correo</label>
+                            <span class="icon">
+                                <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Apellido">
+                            </span>
+                            <input name="email" id="email" type="text" class="campo"
+                                   data-rule-required="true" data-msg-required="El campo email es requerido">
+
+                        </div>
+                        <div class="contCampo W60" style="display: block;margin: auto;">
                             <label for="password">Contraseña</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconId.svg'))}}" alt="Icon Apellido">

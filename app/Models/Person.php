@@ -25,10 +25,12 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon|null $updated_at
  * @property int $colombian_department_id
  * @property int $colombian_city_id
+ * @property string $password
+ * @property int|null $store_id
  * 
  * @property ColombianCity $colombian_city
  * @property ColombianDepartment $colombian_department
- * @property Collection|Store[] $stores
+ * @property Store|null $store
  * @property Collection|ValidatedCode[] $validated_codes
  *
  * @package App\Models
@@ -40,7 +42,12 @@ class Person extends Model
 	protected $casts = [
 		'terms_accepted' => 'int',
 		'colombian_department_id' => 'int',
-		'colombian_city_id' => 'int'
+		'colombian_city_id' => 'int',
+		'store_id' => 'int'
+	];
+
+	protected $hidden = [
+		'password'
 	];
 
 	protected $fillable = [
@@ -52,7 +59,9 @@ class Person extends Model
 		'address',
 		'terms_accepted',
 		'colombian_department_id',
-		'colombian_city_id'
+		'colombian_city_id',
+		'password',
+		'store_id'
 	];
 
 	public function colombian_city()
@@ -65,9 +74,9 @@ class Person extends Model
 		return $this->belongsTo(ColombianDepartment::class);
 	}
 
-	public function stores()
+	public function store()
 	{
-		return $this->hasMany(Store::class);
+		return $this->belongsTo(Store::class);
 	}
 
 	public function validated_codes()

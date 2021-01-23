@@ -17,11 +17,6 @@ class CreateTableStores extends Migration
             $table->id();
             $table->string('store');
             $table->string('nit')->unique();
-            $table->string('password');
-            $table->unsignedBigInteger('person_id');
-            $table->foreign('person_id')
-                ->references('id')
-                ->on('persons');
             $table->timestamps();
         });
     }

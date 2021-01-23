@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\AfterMassiveLoadJob;
 use App\Models\Code;
-use Carbon\Carbon;
+use App\Models\ValidatedCode;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Pion\Laravel\ChunkUpload\Exceptions\UploadMissingFileException;
 use Pion\Laravel\ChunkUpload\Handler\AbstractHandler;
 use Pion\Laravel\ChunkUpload\Handler\HandlerFactory;
@@ -127,8 +127,10 @@ class CertificateController extends Controller
             $filepath = str_replace('\\', '',addslashes(storage_path($filename)));
             DB::connection()->disableQueryLog();
             $pdo = DB::connection()->getPdo();
-            $query = "SET FOREIGN_KEY_CHECKS = 0; TRUNCATE table codes; SET FOREIGN_KEY_CHECKS = 1; set sql_log_bin=0; set unique_checks = 0; LOAD DATA LOCAL INFILE 'C:/Users/luisd/PhpstormProjects/certificados-essilor/storage/app/upload/BD_CODES_ESSILOR.csv' REPLACE INTO TABLE codes CHARACTER SET latin1  FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n' (code,@essilor_product_id,@status,@created_at) set essilor_product_id = ".$request->only('essilor_product_id')['essilor_product_id']."; set status= 1; set created_at= 'date('Y-m-d H:i:s')'";
-            $x=$pdo->exec($query);
+            $query = "SET FOREIGN_KEY_CHECKS = 0; TRUNCATE table codes; SET FOREIGN_KEY_CHECKS = 1; set sql_log_bin=0; set unique_checks = 0; LOAD DATA LOCAL INFILE 'C:/Users/luisd/PhpstormProjects/certificados-essilor/storage/app/upload/BD_CODES_ESSILOR.csv' REPLACE INTO TABLE codes CHARACTER SET latin1  FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n' (code,@essilor_product_id,@status,@created_at) set essilor_product_id = ".$request->only('essilor_product_id')['essilor_product_id']."; set status= 1; set created_at= date('Y-m-d H:i:s')";
+            //$query = "LOAD DATA LOCAL INFILE  '/var/www/vhosts/transitionscolombia.com/httpdocs/produccion/2020/certificados/storage/app/upload/BD_CODES_ESSILOR.csv' REPLACE INTO TABLE codes CHARACTER SET latin1  FIELDS TERMINATED BY ';' LINES TERMINATED BY '\n' (code,@essilor_product_id,@status,@created_at) set essilor_product_id = ".$request->only('essilor_product_id')['essilor_product_id']."; set status= 1; set created_at= 'date('Y-m-d H:i:s')'";
+            AfterMassiveLoadJob::dispatch();
+            $pdo->exec($query);
             return response()->json([
                 'msg' =>'Carga Completa',
                 'redirect'=>route('dash.certs'),
@@ -344,6 +346,44 @@ class CertificateController extends Controller
         return response()->json([
             'msg' => $msg,
             'error' => $error,
+            'redirect' => $redirect
+        ]);
+    }
+
+    /**
+     * @param int $code*
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function getcodevalidations(int $code){
+        $error = false;
+        $msg = '';
+        $redirect = '';
+        $validations=null;
+        try {
+            $validations = ValidatedCode::where('code_id',$code)->with(['person.store'])->get();
+            $msg = 'El codigo se elimino correctamente!';
+            $redirect = route('dash.certs');
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                return response()->json([
+                    'msg' => 'Error: No es posible eliminar este registro, porque se encuentra asociado a otros elementos en la base de datos',
+                    'error' => true
+                ]);
+            } else {
+                return response()->json([
+                    'msg' => 'Error: ' . $e->getMessage(),
+                    'error' => true
+                ]);
+            }
+
+        } catch (\Exception $ex) {
+            $msg = $ex->getMessage();
+            $error = true;
+        }
+        return response()->json([
+            'msg' => $msg,
+            'error' => $error,
+            'validations'=>$validations,
             'redirect' => $redirect
         ]);
     }

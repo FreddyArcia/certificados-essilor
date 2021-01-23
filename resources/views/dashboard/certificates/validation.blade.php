@@ -28,6 +28,33 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="validationsModel" tabindex="-1" role="dialog" aria-labelledby="validationModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title m-0 font-weight-bold text-primary" id="activitiesModalLabel">Validaciones</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <table id="validationstable" class="table table-bordered" width="100%" cellspacing="0">
+                        <thead>
+                        <tr>
+                            <th>Tipo Cliente</th>
+                            <th>Nombre Persona</th>
+                            <th>Nombre Optica</th>
+                            <th>Fecha Validación</th>
+                        </tr>
+                        </thead>
+                        <tbody id="validations_tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('scripts')

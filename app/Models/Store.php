@@ -7,6 +7,7 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -15,12 +16,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $id
  * @property string $store
  * @property string $nit
- * @property string $password
- * @property int $person_id
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * 
- * @property Person $person
+ * @property Collection|Person[] $people
  *
  * @package App\Models
  */
@@ -28,23 +27,13 @@ class Store extends Model
 {
 	protected $table = 'stores';
 
-	protected $casts = [
-		'person_id' => 'int'
-	];
-
-	protected $hidden = [
-		'password'
-	];
-
 	protected $fillable = [
 		'store',
-		'nit',
-		'password',
-		'person_id'
+		'nit'
 	];
 
-	public function person()
+	public function people()
 	{
-		return $this->belongsTo(Person::class);
+		return $this->hasMany(Person::class);
 	}
 }

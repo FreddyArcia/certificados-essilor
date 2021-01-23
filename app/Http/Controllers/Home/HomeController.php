@@ -12,6 +12,7 @@ use App\Models\ValidatedCode;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use function Symfony\Component\String\s;
 
 class HomeController extends Controller
 {
@@ -39,8 +40,7 @@ class HomeController extends Controller
             $person->fill($request->all());
             $terms = $request->only('terms_accepted')['terms_accepted'] ?? 'off';
             $person->terms_accepted = $terms === 'on' ? 1 : 0;
-            $code = Code::where('code', $request->only('code')['code'])
-                 ->orWhere('code', 'like', '%' . $request->only('code')['code'] . '%')->first();
+            $code = Code::where('code', $request->only('code')['code'])->first();
             if ($code):
                 $person_stored = Person::firstOrNew(array('email' => $person->email));
                 $person_stored->name = $person->name;
@@ -54,6 +54,7 @@ class HomeController extends Controller
                 $validated_code = new ValidatedCode();
                 $validated_code->code_id = $code->id;
                 $validated_code->person_id = $person_stored->id;
+                $validated_code->is_store=0;
                 $validated_code->save();
             else:
                 $error = true;
@@ -95,16 +96,17 @@ class HomeController extends Controller
         $error = false;
         $msg = '';
         $redirect = '';
-        $credentials = $request->only('nit', 'password');
+        $credentials = $request->only('nit','email', 'password');
         $person = null;
         $store = null;
         try {
-            $store = Store::where([['nit', $credentials['nit']], ['password', $credentials['password']]])->first();
-            if ($store) {
-                $person = Person::find($store->person_id);
-            } else {
+            $person = Person::where([['email',$credentials['email']],['password',$credentials['password']]])->with('store')->first();
+            if (!$person->store->nit===$credentials['nit']) {
                 $error = true;
-                $msg = 'Nit y/o contraseña invalido!';
+                $msg = 'Nit, email y/o contraseña invalido!';
+            }
+            else{
+                $store=$person->store;
             }
         } catch (\PDOException $ex) {
             $msg = $ex->getMessage();
@@ -137,6 +139,11 @@ class HomeController extends Controller
         $person = new Person();
         $store = new Store();
         try {
+            $store->fill($request->all());
+            $store_stored = Store::firstOrNew(array('nit' => $store->nit));
+            $store_stored->nit = $store->nit;
+            $store_stored->store = $store->store;
+            $store_stored->save();
 
             $person->fill($request->all());
             $terms = $request->only('terms_accepted')['terms_accepted'] ?? 'off';
@@ -147,21 +154,12 @@ class HomeController extends Controller
             $person_stored->terms_accepted = $person->terms_accepted;
             $person_stored->address = $person->address;
             $person_stored->phone = $person->phone;
+            $person_stored->password = $person->password;
             $person_stored->cellphone = $person->cellphone;
             $person_stored->colombian_department_id = $person->colombian_department_id;
             $person_stored->colombian_city_id = $person->colombian_city_id;
+            $person_stored->store_id = $store_stored->id;
             $person_stored->save();
-
-
-            $store->fill($request->all());
-            $store->person_id = $person_stored->id;
-            $store_stored = Store::firstOrNew(array('nit' => $store->nit));
-            $store_stored->nit = $store->nit;
-            $store_stored->password = $store->password;
-            $store_stored->store = $store->store;
-            $store_stored->person_id = $store->person_id;
-            $store_stored->save();
-
         } catch (\PDOException $e) {
             if ($e->getCode() === '23000') {
                 return response()->json([
@@ -200,11 +198,12 @@ class HomeController extends Controller
         $msg = '';
         $redirect = '';
         try {
-            $code = Code::where('code', $request->only('code')['code'])->orWhere('code', 'like', '%' . $request->only('code')['code'] . '%')->first();
+            $code = Code::where('code', $request->only('code')['code'])->first();
             if ($code):
                 $validated_code = new ValidatedCode();
                 $validated_code->code_id = $code->id;
                 $validated_code->person_id = $person_id;
+                $validated_code->is_store=1;
                 $validated_code->save();
             else:
                 $error = true;

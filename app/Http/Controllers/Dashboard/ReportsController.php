@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\Code;
+use App\Models\ValidatedCode;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ReportsController extends Controller
 {
@@ -15,7 +18,19 @@ class ReportsController extends Controller
     public function index()
     {
         $title = 'Generacion de Reportes';
-        return view('dashboard.reports', compact('title'));
+        $validations_summary = ValidatedCode::all()->count();
+        DB::enableQueryLog();
+        $most_validated_query = Code::select('codes.code')
+            ->join('validated_codes','validated_codes.code_id','=', 'codes.id')
+            ->groupBy('code')
+            ->orderByRaw('COUNT(*) DESC')
+            ->limit(1)
+            ->get();
+        $log=DB::getQueryLog();
+        $most_validated = $most_validated_query->count() > 0 ? $most_validated_query[0]->code : 'N/A';
+        $validations_by_stores=ValidatedCode::where('is_store','1')->get()->count();
+        $validations_by_clients=ValidatedCode::where('is_store','0')->get()->count();
+        return view('dashboard.reports', compact('title', 'validations_summary', 'most_validated','validations_by_stores','validations_by_clients'));
     }
 
     /**
@@ -31,7 +46,7 @@ class ReportsController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -42,7 +57,7 @@ class ReportsController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -53,7 +68,7 @@ class ReportsController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -64,8 +79,8 @@ class ReportsController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param \Illuminate\Http\Request $request
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -76,7 +91,7 @@ class ReportsController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

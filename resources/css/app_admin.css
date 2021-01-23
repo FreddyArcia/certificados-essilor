@@ -1526,3 +1526,12 @@ body.sidebar-toggled footer.sticky-footer {
     width: 100%;
 }
 /*endregion*/
+
+/*region Custom Classes*/
+.badge{
+    padding: 0.60em .9em !important;
+}
+.modal-header {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+/*endregion*/
