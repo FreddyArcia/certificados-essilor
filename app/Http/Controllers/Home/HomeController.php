@@ -36,6 +36,7 @@ class HomeController extends Controller
         $msg = '';
         $redirect = '';
         $person = new Person();
+        $transitionCode = false;
         try {
             $person->fill($request->all());
             $terms = $request->only('terms_accepted')['terms_accepted'] ?? 'off';
@@ -58,6 +59,8 @@ class HomeController extends Controller
                 $validated_code->save();
             else:
                 $error = true;
+                $isTrantition = strpos($request->only('code')['code'], 'TR');
+                $transitionCode = $isTrantition===0?true:false;
             endif;
 
             $redirect = route('dash.certs');
@@ -82,7 +85,8 @@ class HomeController extends Controller
         return response()->json([
             'msg' => $msg,
             'error' => $error,
-            'redirect' => $redirect
+            'redirect' => $redirect,
+            'transitionCode' => $transitionCode
         ]);
     }
 
@@ -195,7 +199,6 @@ class HomeController extends Controller
     public function validateCodeStore(Request $request, int $person_id)
     {
         $error = false;
-        $transitionCode = false;
         $msg = '';
         $redirect = '';
         try {
@@ -208,8 +211,6 @@ class HomeController extends Controller
                 $validated_code->save();
             else:
                 $error = true;
-                $isTrantition = strpos($request->only('code')['code'], 'TR');
-                $transitionCode = $isTrantition?true:false;
             endif;
 
         } catch (\PDOException $e) {
@@ -232,8 +233,7 @@ class HomeController extends Controller
         return response()->json([
             'msg' => $msg,
             'error' => $error,
-            'redirect' => $redirect,
-            'transitionCode' => $transitionCode
+            'redirect' => $redirect
         ]);
     }
 
