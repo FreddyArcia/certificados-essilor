@@ -103,17 +103,20 @@ where ep.id=" . $data['essilor_product_id'];
         $columns = array('Producto', 'Nro Certificado', 'Nombre', 'Email', 'Celular', 'Tel Fijo', 'Dirección', 'Departamento', 'Ciudad', '¿Es Optica?', 'Nit', 'Optica', 'Fecha de Validacion');
 
         if (!is_null($data['start_date']) && !is_null($data['end_date'])):
-            $results = DB::table('persons')
-                ->join('colombian_departments', 'colombian_departments.id', '=', 'persons.colombian_department_id')
-                ->join('colombian_cities', 'colombian_cities.id', '=', 'persons.colombian_city_id')
-                ->join('validated_codes', 'validated_codes.person_id', '=', 'persons.id')
-                ->join('codes', 'codes.id', '=', 'validated_codes.code_id')
-                ->join('essilor_products', 'essilor_products.id', '=', 'codes.essilor_product_id')
-                ->leftJoin('stores', 'stores.id', '=', 'persons.store_id')
-                ->select('essilor_products.product', 'codes.code', DB::raw('CONCAT(persons.name," ", persons.lastname) as fullname'), 'persons.email', 'persons.cellphone', 'persons.phone', 'persons.address', 'colombian_departments.department', 'colombian_cities.city', DB::raw('(case when  validated_codes.is_store = 1 then "Si" else "No" end) as validated_by_store'), 'stores.nit', 'stores.store', 'validated_codes.created_at')
-                ->where([['essilor_products.id', $data['essilor_product_id']], ['vc.created_at', '>=', DB::raw("date('" . Carbon::parse($data['start_date'])->format('Y-m-d') . "')")], ['vc.created_at', '<=', DB::raw("date('" . Carbon::parse($data['end_date'])->format('Y-m-d') . "')")]])
-                ->get();
-
+            $start_date = Carbon::parse($data['start_date'])->add(30, 'days');
+            $end_date = Carbon::parse($data['end_date']);
+            if ($start_date->eq($end_date)) :
+                $results = DB::table('persons')
+                    ->join('colombian_departments', 'colombian_departments.id', '=', 'persons.colombian_department_id')
+                    ->join('colombian_cities', 'colombian_cities.id', '=', 'persons.colombian_city_id')
+                    ->join('validated_codes', 'validated_codes.person_id', '=', 'persons.id')
+                    ->join('codes', 'codes.id', '=', 'validated_codes.code_id')
+                    ->join('essilor_products', 'essilor_products.id', '=', 'codes.essilor_product_id')
+                    ->leftJoin('stores', 'stores.id', '=', 'persons.store_id')
+                    ->select('essilor_products.product', 'codes.code', DB::raw('CONCAT(persons.name," ", persons.lastname) as fullname'), 'persons.email', 'persons.cellphone', 'persons.phone', 'persons.address', 'colombian_departments.department', 'colombian_cities.city', DB::raw('(case when  validated_codes.is_store = 1 then "Si" else "No" end) as validated_by_store'), 'stores.nit', 'stores.store', 'validated_codes.created_at')
+                    ->where([['essilor_products.id', $data['essilor_product_id']], ['validated_codes.created_at', '>=', DB::raw("date('" . Carbon::parse($data['start_date'])->format('Y-m-d') . "')")], ['validated_codes.created_at', '<=', DB::raw("date('" . Carbon::parse($data['end_date'])->format('Y-m-d') . "')")]])
+                    ->get();
+            endif;
         else:
             $results = DB::table('persons')
                 ->join('colombian_departments', 'colombian_departments.id', '=', 'persons.colombian_department_id')

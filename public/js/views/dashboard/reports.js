@@ -10,6 +10,7 @@ let now = moment();
         onShow: function (ct) {
             this.setOptions({
                 minDate: $('#start_date').val() ? $('#start_date').val() : false,
+                maxDate: $('#start_date').val() ? (moment(this.minDate)).add(30, 'd').format('YYYY/MM/DD'):false
             })
         },
     });
