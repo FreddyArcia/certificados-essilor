@@ -34,7 +34,11 @@ return [
             'driver' => 'local',
             'root' => storage_path('app'),
         ],
-
+        'exported' => [
+            'driver' => 'local',
+            'root' => public_path() . '/exported',
+            'visibility' => 'public',
+        ],
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

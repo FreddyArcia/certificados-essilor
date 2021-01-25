@@ -83,18 +83,34 @@
         por comas).</p>
     <div class="card shadow mb-4">
         <div class="card-body">
-            <form novalidate class="col-4">
-
-                <input name="id" id="id" type="hidden" value="{{$product->id ?? 0}}">
-                <div class="form-group">
-                    <label for="product">Nombre Producto</label>
-                    <input name="product" id="product" class="form-control" data-rule-required="true"
-                           data-msg-required="El campo nombre producto es requerido"
-                           value="{{$product->product ?? ''}}">
+            <form action="{{route('dash.rep.generateAlt')}}" novalidate="novalidate" enctype="multipart/form-data">
+                <div class="form-row">
+                    <input name="id" id="id" type="hidden" value="{{$product->id ?? 0}}">
+                    <div class="form-group col-4">
+                        <label for="essilor_product_id">Producto Essilor</label>
+                        <select name="essilor_product_id" id="essilor_product_id" class="form-control"
+                                data-rule-required="true"
+                                data-msg-required="El campo nombre producto es requerido">
+                            <option value="">--> Seleccione <--</option>
+                            @foreach($products as $key=>$product)
+                                <option
+                                    value="{{$product->id}}" {{isset($code) ?($product->id===$code->essilor_product_id?'selected':''):''}} >{{$product->product}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="form-group col-8">
+                        <label for="start_date">Fechas</label>
+                        <div class="input-group input-daterange">
+                            <input type="text" class="form-control" id="start_date" name="start_date" value="">
+                            <div class="input-group-append"><span class="input-group-text" id="password_ver">-</span></div>
+                            <label for="end_date" class="sr-only">Fechas</label>
+                            <input type="text" class="form-control" id="end_date" name="end_date" value="">
+                        </div>
+                    </div>
                 </div>
-                <button onclick="products.submit(this);" type="button" class="btn btn-primary btnGeneral"
+                <button onclick="reports.submit(this)" type="button" class="btn btn-primary btnGeneral"
                         data-loading-text="<span class='spinner-grow spinner-grow-sm'
-                                    role='status' aria-hidden='true'></span> Guardando...">Guardar
+                                    role='status' aria-hidden='true'></span> Generando...">Generar
                 </button>
             </form>
         </div>
@@ -103,6 +119,6 @@
 @endsection
 
 @section('scripts')
-
+<script src="{{asset('js/views/dashboard/reports.js')}}"></script>
 @endsection
 

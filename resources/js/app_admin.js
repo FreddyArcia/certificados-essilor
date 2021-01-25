@@ -11,6 +11,7 @@ require('jquery-confirm');
 require('chart.js');
 require('datatables.net');
 require('datatables.net-bs4');
+require('jquery-datetimepicker');
 window.baseUrl = document.getElementsByTagName('base')[0].href;
 window.form = undefined;
 window.objValidator = undefined;
@@ -61,6 +62,7 @@ window.$.fn.dataTable.defaults.language = {
     }
 };
 window.$.fn.dataTable.defaults.order= false;
+$.datetimepicker.setLocale('es');
 (function ($) {
     "use strict";
     //region Theme Initialization

@@ -15,3 +15,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/dashboard/reports','\App\Http\Controllers\Dashboard\ReportsController@index')
     ->middleware('auth')
     ->name('dash.rep');
+
+Route::post('/dashboard/reports/generate','\App\Http\Controllers\Dashboard\ReportsController@createReport')
+    ->middleware('auth')
+    ->name('dash.rep.generate');
+Route::get('/dashboard/reports/generateAlt','\App\Http\Controllers\Dashboard\ReportsController@createReportAltern')
+    ->middleware('auth')
+    ->name('dash.rep.generateAlt');

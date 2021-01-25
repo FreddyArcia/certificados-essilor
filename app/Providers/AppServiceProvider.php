@@ -34,7 +34,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('user', Auth::user());
             $view->with('userLogged', Auth::check());
         });
-        view()->composer(['dashboard.products.list','dashboard.certificates.new','dashboard.certificates.load'], function ($view) {
+        view()->composer(['dashboard.products.list','dashboard.certificates.new','dashboard.certificates.load','dashboard.reports'], function ($view) {
             $view->with('products', EssilorProduct::all());
         });
     }
