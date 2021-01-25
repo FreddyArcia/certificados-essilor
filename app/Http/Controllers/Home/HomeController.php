@@ -195,6 +195,7 @@ class HomeController extends Controller
     public function validateCodeStore(Request $request, int $person_id)
     {
         $error = false;
+        $transitionCode = false;
         $msg = '';
         $redirect = '';
         try {
@@ -207,6 +208,8 @@ class HomeController extends Controller
                 $validated_code->save();
             else:
                 $error = true;
+                $isTrantition = strpos($request->only('code')['code'], 'TR');
+                $transitionCode = $isTrantition?true:false;
             endif;
 
         } catch (\PDOException $e) {
@@ -229,7 +232,8 @@ class HomeController extends Controller
         return response()->json([
             'msg' => $msg,
             'error' => $error,
-            'redirect' => $redirect
+            'redirect' => $redirect,
+            'transitionCode' => $transitionCode
         ]);
     }
 

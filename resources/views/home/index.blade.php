@@ -178,6 +178,17 @@
                             <label style="text-align: center;">¿Olvidó su contraseña? <a
                                     class="linkGeneral irRecuperaPass">Haz clic aquí </a></label>
                         </div>
+                        <div class="alertCredentialsElement">
+                            <div class="img">
+                                <img src="{{asset('img/home/stop-alert.png')}}" alt="">
+                            </div>
+                            <div class="contText">
+                                <p>
+                                    <b>Algo salió mal.</b><br />
+                                        Valida que los datos ingresados sean correctos.
+                                </p>
+                            </div>
+                        </div>
                     </form>
 
                     <form action="" class="register">
