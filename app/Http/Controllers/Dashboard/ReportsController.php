@@ -103,9 +103,10 @@ where ep.id=" . $data['essilor_product_id'];
         $columns = array('Producto', 'Nro Certificado', 'Nombre', 'Email', 'Celular', 'Tel Fijo', 'Dirección', 'Departamento', 'Ciudad', '¿Es Optica?', 'Nit', 'Optica', 'Fecha de Validacion');
 
         if (!is_null($data['start_date']) && !is_null($data['end_date'])):
-            $start_date = Carbon::parse($data['start_date'])->add(30, 'days');
+            $start_date = Carbon::parse($data['start_date']);
+            $month_date = Carbon::parse($data['start_date'])->add(30, 'days');
             $end_date = Carbon::parse($data['end_date']);
-            if ($start_date->eq($end_date)) :
+            if ($end_date->between($start_date,$month_date)) :
                 $results = DB::table('persons')
                     ->join('colombian_departments', 'colombian_departments.id', '=', 'persons.colombian_department_id')
                     ->join('colombian_cities', 'colombian_cities.id', '=', 'persons.colombian_city_id')
