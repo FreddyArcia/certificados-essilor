@@ -30,7 +30,7 @@
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
-                                Codigo Mas Validado
+                                Código Más Validado
                             </div>
                             <div class="h5 mb-0 font-weight-bold text-gray-800">{{$most_validated??''}}</div>
                         </div>
@@ -47,7 +47,7 @@
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
-                                Validaciones de Opticas
+                                Validaciones de Ópticas
                             </div>
                             <div class="h5 mb-0 font-weight-bold text-gray-800">{{$validations_by_stores??''}}</div>
                         </div>

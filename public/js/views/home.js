@@ -25,7 +25,7 @@ let home = {
                         } else if(response.data.transitionCode) {
                             $('.contPopUp').addClass('active');
                             $('#img_incorrect').show();
-                            $('#textCont').html('<h1 class="title">Certificado inválido\n</h1>\n' +
+                            $('#textCont').html('<h1 class="title">\n</h1>\n' +
                                 '                    <p class="textBox"><b>Te informamos que este código\n' +
                                 'es para manejo interno de la compañía.</b>\n' +
                                 '                        por lo tanto no puede validarse\n' +

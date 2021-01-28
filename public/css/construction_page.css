@@ -1,0 +1,410 @@
+@font-face {
+    font-family:"AkhandSoft";
+    src:url("../fonts/AkhandSoft-Regular.woff") format("woff");
+    font-display:auto;font-style:normal;font-weight:500;
+}
+@font-face {
+    font-family:"AkhandSoft";
+    src:url("../fonts/AkhandSoft-Bold.woff") format("woff");
+    font-display:auto;font-style:normal;font-weight:700;
+}
+.W5 {
+    width: calc(5% - 12.5px);
+}
+
+.W10 {
+    width: calc(10% - 12.5px);
+}
+
+.W15 {
+    width: calc(15% - 12.5px);
+}
+
+.W20 {
+    width: calc(20% - 12.5px);
+}
+
+.W25 {
+    width: calc(25% - 12.5px);
+}
+
+.W30 {
+    width: calc(30% - 12.5px);
+}
+
+.W33 {
+    width: calc(33.33% - 13.2px);
+}
+
+.W35 {
+    width: calc(35% - 12.5px);
+}
+
+.W40 {
+    width: calc(40% - 12.5px);
+}
+
+.W45 {
+    width: calc(45% - 12.5px);
+}
+
+.W50 {
+    width: calc(50% - 12.5px);
+}
+
+.W55 {
+    width: calc(55% - 12.5px);
+}
+
+.W60 {
+    width: calc(60% - 12.5px);
+}
+
+.W65 {
+    width: calc(65% - 12.5px);
+}
+
+.W66 {
+    width: calc(66.66% - 12.5px);
+}
+
+.W70 {
+    width: calc(70% - 12.5px);
+}
+
+.W75 {
+    width: calc(75% - 12.5px);
+}
+
+.W80 {
+    width: calc(80% - 12.5px);
+}
+
+.W85 {
+    width: calc(85% - 12.5px);
+}
+
+.W90 {
+    width: calc(90% - 12.5px);
+}
+
+.W95 {
+    width: calc(95% - 12.5px);
+}
+
+.W100 {
+    width: calc(100% - 10px);
+}
+
+.W5.paddingWidth {
+    width: calc(5% - 32.5px);
+}
+
+.W10.paddingWidth {
+    width: calc(10% - 32.5px);
+}
+
+.W15.paddingWidth {
+    width: calc(15% - 32.5px);
+}
+
+.W20.paddingWidth {
+    width: calc(20% - 32.5px);
+}
+
+.W25.paddingWidth {
+    width: calc(25% - 32.5px);
+}
+
+.W30.paddingWidth {
+    width: calc(30% - 32.5px);
+}
+
+.W33.paddingWidth {
+    width: calc(33.33% - 33.2px);
+}
+
+.W35.paddingWidth {
+    width: calc(35% - 32.5px);
+}
+
+.W40.paddingWidth {
+    width: calc(40% - 32.5px);
+}
+
+.W45.paddingWidth {
+    width: calc(45% - 32.5px);
+}
+
+.W50.paddingWidth {
+    width: calc(50% - 32.5px);
+}
+
+.W55.paddingWidth {
+    width: calc(55% - 32.5px);
+}
+
+.W60.paddingWidth {
+    width: calc(60% - 32.5px);
+}
+
+.W65.paddingWidth {
+    width: calc(65% - 32.5px);
+}
+
+.W66.paddingWidth {
+    width: calc(66.66% - 32.5px);
+}
+
+.W70.paddingWidth {
+    width: calc(70% - 32.5px);
+}
+
+.W75.paddingWidth {
+    width: calc(75% - 32.5px);
+}
+
+.W80.paddingWidth {
+    width: calc(80% - 32.5px);
+}
+
+.W85.paddingWidth {
+    width: calc(85% - 32.5px);
+}
+
+.W90.paddingWidth {
+    width: calc(90% - 32.5px);
+}
+
+.W95.paddingWidth {
+    width: calc(95% - 32.5px);
+}
+
+.W100.paddingWidth {
+    width: calc(100% - 30px);
+}
+
+/*Compositor*/
+.sectionBoxed {
+    display: block;
+    position: relative;
+    width: calc(100% - 30px);
+    max-width: 1380px;
+    margin: auto;
+    height: auto;
+}
+
+a.bottomm {
+    margin: 7px;
+    border-radius: 4px;
+    padding: 0 15px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FFD03C;
+    color: #fff;
+    cursor: pointer;
+    transition: .4s ease;
+    filter: saturate(1);
+}
+
+.sectionBoxedParrilla {
+    display: block;
+    position: relative;
+    width: calc(100% - 30px);
+    max-width: 1300px;
+    margin: auto;
+    height: auto;
+}
+div#ContConv.domiciliosGrilla > div > div > p.descripCobertura {
+    height: initial !important;
+}
+.z-index50 {
+    z-index: 9999;
+}
+
+.sectionFullWidth {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+.sectionFullScreen {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.row, .columnBlock {
+    display: block;
+    position: relative;
+    padding: 15px 5px;
+    margin: auto;
+}
+
+.column {
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+    padding: 15px 5px;
+}
+
+.content {
+    display: inline-block;
+}
+
+.contentBlock {
+    display: block;
+}
+
+.inlineBlock {
+    display: inline-block;
+    vertical-align: top;
+}
+
+.p1 {
+    font-size: 1.3em;
+    line-height: 1.5;
+    color: #323232;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.column p:nth-last-child(1) {
+    margin-bottom: 0;
+}
+
+.paddingHeight {
+    padding: 5em 5px;
+}
+
+.paddingWidth {
+    padding: 15px 15px;
+}
+
+.noPaddingHeight, .noPaddingHeight div {
+    padding: 0 5px;
+}
+
+.imgGeneral {
+    display: block;
+    max-width: calc(100% - 30px);
+    max-height: calc(100% - 30px);
+    margin: auto;
+}
+
+/*normalizador*/
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-width: 0;
+    line-height: 1.2;
+    list-style: none;
+    text-decoration: none;
+    outline-style: none;
+}
+/*fin Normalizador*/
+
+/*cuerpoHtml*/
+body#body {
+    overflow-x: hidden;
+}
+body, html {
+    background: url(../img/background.jpg) no-repeat center center;
+    background-size: cover;
+    position: relative;    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    overflow-y: auto;
+}
+
+body#body.menuActivo {
+    overflow: hidden;
+}
+
+h1 {
+    font-family: 'AkhandSoft';
+    font-size: 144px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+}
+
+h2 {
+    font-family: 'AkhandSoft';
+    font-size: 60.7px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.5;
+}
+
+/*fin CuerpoHtml*/
+.contentText {
+    width: calc(100% - 200px);
+}
+.contentText > div {
+    text-align: center;
+}
+.contentText > div.imgConstruction {
+    margin-bottom: 60px;
+}
+.contentText > div.selloBottom {
+    display: block;
+    position: relative;
+    margin-top: 100px;
+    text-align: right;
+}
+.selloBottom img {
+    width: 250px;
+}
+
+/*Responsive*/
+@media screen and (max-width: 1024px) {
+    .contentText {
+        width: calc(100% - 200px);
+        padding: 90px 0;
+    }
+    .contentText > .selloBottom {
+        text-align: center;
+    }
+    h1 {
+        font-size: 80px;
+    }
+}
+@media screen and (max-width: 768px) {
+    .contentText {
+        width: calc(100% - 100px);
+    }
+}
+@media screen and (max-width: 570px) {
+    h1 {
+        font-size: 40px;
+    }
+    h2 {
+        font-size: 20px;
+    }
+    .contentText {
+        width: calc(100% - 100px);
+        padding: 0;
+    }
+}
+@media screen and (max-width: 320px) {
+    .contentText {
+        width: calc(100% - 100px);
+        padding: 20px 0;
+    }
+    .contentText > .selloBottom {
+        margin-top: 60px;
+    }
+    .selloBottom img {
+        width: 100%;
+    }
+}

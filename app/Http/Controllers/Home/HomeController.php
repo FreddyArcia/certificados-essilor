@@ -24,6 +24,14 @@ class HomeController extends Controller
         $title = 'Inicio';
         return view('home.index', compact('title'));
     }
+    /**
+     * Metodo que retorna el home o pagina inicial.
+     */
+    public function construction_page()
+    {
+        $title = 'En Construcción';
+        return view('home.under_construccion', compact('title'));
+    }
 
     /**
      * Metodo que retorna el home o pagina inicial.

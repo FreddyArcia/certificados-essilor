@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', '\App\Http\Controllers\Home\HomeController@index')->name('home');
+Route::get('/', '\App\Http\Controllers\Home\HomeController@construction_page')->name('home');
 
 Route::get('/filterCitiesByDepartment/{parent_id}', '\App\Http\Controllers\Home\HomeController@filterCities')->name('home.cityFilter');
 
