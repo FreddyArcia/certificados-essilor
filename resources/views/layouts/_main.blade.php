@@ -17,6 +17,8 @@
     <link href="{{ asset('css/app.css') }}" rel="stylesheet" type="text/css"/>
     <link href="{{ asset('css/wizard.css') }}" rel="stylesheet" type="text/css"/>
 @yield('headers')
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJB7XZ9PZN"></script>
+    <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());    gtag('config', 'G-NJB7XZ9PZN'); </script>
 </head>
 <body class="body" id="body">
 <header id="header" class="header">
@@ -31,7 +33,7 @@
     @yield('content')
 </div>
 <footer id="footer" class="footer sectionFullWidth dark">
-    <p class="textBox" >Copyright ©️ 2021 Essilor Colombia - Todos los derechos reservados | <a href="/dashboard" class="linkGeneral" style="font-size: 1em;">Admin</a> </p>
+    <p class="textBox" >Copyright ©️ 2021 Essilor Colombia - Todos los derechos reservados | <a href="{{route('dash')}}" class="linkGeneral" style="font-size: 1em;">Admin</a> </p>
 </footer>
 </body>
 <script src="{{ asset('js/app.js') }}"></script>
