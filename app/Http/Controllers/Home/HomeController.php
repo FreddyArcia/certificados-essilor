@@ -32,7 +32,10 @@ class HomeController extends Controller
         $title = 'En Construcción';
         return view('home.under_construccion', compact('title'));
     }
-
+    public function privacyPolicy(){
+        $title = 'Privacy Policy';
+        return view('home.privacyPolicy', compact('title'));
+    }
     /**
      * Metodo que retorna el home o pagina inicial.
      * @param Request $request

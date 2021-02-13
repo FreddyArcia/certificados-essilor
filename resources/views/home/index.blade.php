@@ -68,7 +68,7 @@
                                 <option value=""></option>
                             </select>
                         </div>
-                        <div class="contCampo W50">
+                        <div class="contCampo W100">
                             <label for="email">E-mail</label>
                             <span class="icon">
                                 <img src="{{asset(url('img/home/iconMail.svg'))}}" alt="Icon mail">
@@ -77,12 +77,12 @@
                                    data-rule-required="true" data-msg-required="El campo email es requerido"
                                    data-rule-email="true" data-msg-email="El campo email es requerido">
                         </div>
-                        <div class="contCampo W50" style="    vertical-align: bottom;">
+                        <div class="contCampo W100" style="    vertical-align: bottom;">
                             <input name="terms_accepted" id="terms_accepted" type="checkbox" class="campo"
                                    data-rule-required="true"
                                    style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
-                            <label for="terms_accepted"><span class="checkbox"></span>Acepto el tratamiento de mis
-                                datos.</label>
+                            <label for="terms_accepted"><span class="checkbox"></span>He leído, acepto y autorizo el uso y tratamiento de mis datos personales de conformidad con la
+                                <a href="{{route('privacyPolicy')}}" target="_blank">Política de Tratamiento de Datos del Grupo Essilor.</a></label>
                         </div>
                         <div class="contCampo W100">
                             <div class="space"></div>
@@ -319,7 +319,7 @@
                                                 <option value="Bogota">Bogotá</option>
                                             </select>
                                         </div>
-                                        <div class="contCampo W50">
+                                        <div class="contCampo W100">
                                             <label for="address">Dirección</label>
                                             <span class="icon">
                                                 <img src="{{asset(url('img/home/iconCity.svg'))}}" alt="Icon Direccion2">
@@ -328,12 +328,12 @@
                                                    data-rule-required="true" data-msg-required="El campo direccion2 es requerido">
                                         </div>
 
-                                        <div class="contCampo W50" style="    vertical-align: bottom;">
+                                        <div class="contCampo W100" style="    vertical-align: bottom;">
                                             <input name="terms_accepted" id="terms_accepted_r" type="checkbox" class="campo"
                                                    data-rule-required="true"
                                                    style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
-                                            <label for="terms_accepted_r"><span class="checkbox"></span>Acepto el tratamiento de mis
-                                                datos.</label>
+                                            <label for="terms_accepted_r"><span class="checkbox"></span>He leído, acepto y autorizo el uso y tratamiento de mis datos personales de conformidad con la
+                                                <a href="{{route('privacyPolicy')}}" target="_blank">Política de Tratamiento de Datos del Grupo Essilor.</a>  </label>
                                         </div>
                                         <div class="contCampo W50">
                                             <button onclick="home.registerStore(this);" type="button" class="btnGeneral irFormCode"
