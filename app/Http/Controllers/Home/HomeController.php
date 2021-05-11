@@ -68,6 +68,10 @@ class HomeController extends Controller
                 $validated_code->person_id = $person_stored->id;
                 $validated_code->is_store=0;
                 $validated_code->save();
+
+                $isTrantition = strpos($request->only('code')['code'], 'TR');
+                $transitionCode = $isTrantition===0?true:false;
+                $error = $transitionCode;
             else:
                 $error = true;
                 $isTrantition = strpos($request->only('code')['code'], 'TR');
