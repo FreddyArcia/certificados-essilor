@@ -40,4 +40,16 @@
 <script src="{{ asset('js/util.js') }}"></script>
 <script src="{{ asset('js/wizard.js') }}"></script>
 @yield('scripts')
+{{--
+      Software developed by
+      ╔════════════════════════════╗
+      ║  ╔══╗ ╔══╗ ╔  ╗ ╔══╗ ╔══╗  ║
+      ║  ║  ╗ ║ ╔╝ ║  ║ ║══╝ ║  ║  ║
+      ║  ╚══╝ ╚ ╚  ╚══╝ ╚    ╚══╝  ║
+      ║  ╔══╗ ╔══╗ ╔══╗ ═╦═  ╔══╗  ║
+      ║  ╠══╣ ║ ╔╝ ║     ║   ╠══╣  ║
+      ║  ╚  ╝ ╚ ╚  ╚══╝ ═╩═  ╚  ╝  ║
+      ╚════════════════════════════╝
+      Visit our website > arciait.com
+--}}
 </html>
