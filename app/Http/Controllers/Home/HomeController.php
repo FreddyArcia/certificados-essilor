@@ -52,7 +52,7 @@ class HomeController extends Controller
             $person->fill($request->all());
             $terms = $request->only('terms_accepted')['terms_accepted'] ?? 'off';
             $person->terms_accepted = $terms === 'on' ? 1 : 0;
-            $code = Code::where('code', $request->only('code')['code'])->first();
+            $code = Code::where('code', $request->only('code')['code'])->orWhere('code','like',$request->only('code')['code'].'%')->first();
             if ($code):
                 $person_stored = Person::firstOrNew(array('email' => $person->email));
                 $person_stored->name = $person->name;
