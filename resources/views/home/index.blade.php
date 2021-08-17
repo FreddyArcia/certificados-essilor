@@ -82,7 +82,7 @@
                                    data-rule-required="true"
                                    style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
                             <label for="terms_accepted"><span class="checkbox"></span>He leído, acepto y autorizo el uso y tratamiento de mis datos personales de conformidad con la
-                                <a href="{{route('privacyPolicy')}}" target="_blank">Política de Tratamiento de Datos del Grupo Essilor.</a></label>
+                                <a href="https://essilor.com.co/wp-content/uploads/2021/08/Politica-tratamiento-de-datos-Essilor-Col-Agosto-2021-fdo.pdf" target="_blank">Política de Tratamiento de Datos del Grupo Essilor.</a></label>
                         </div>
                         <div class="contCampo W100">
                             <div class="space"></div>
@@ -333,7 +333,7 @@
                                                    data-rule-required="true"
                                                    style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
                                             <label for="terms_accepted_r"><span class="checkbox"></span>He leído, acepto y autorizo el uso y tratamiento de mis datos personales de conformidad con la
-                                                <a href="{{route('privacyPolicy')}}" target="_blank">Política de Tratamiento de Datos del Grupo Essilor.</a>  </label>
+                                                <a href="https://essilor.com.co/wp-content/uploads/2021/08/Politica-tratamiento-de-datos-Essilor-Col-Agosto-2021-fdo.pdf" target="_blank">Política de Tratamiento de Datos del Grupo Essilor.</a>  </label>
                                         </div>
                                         <div class="contCampo W50">
                                             <button onclick="home.registerStore(this);" type="button" class="btnGeneral irFormCode"
