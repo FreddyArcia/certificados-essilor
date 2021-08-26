@@ -81,8 +81,8 @@
                             <input name="terms_accepted" id="terms_accepted" type="checkbox" class="campo"
                                    data-rule-required="true"
                                    style="height: 0; width: 0; position: absolute; z-index: -99; visibility: hidden;opacity: 0"/>
-                            <label for="terms_accepted"><span class="checkbox"></span>He leído, acepto y autorizo el uso y tratamiento de mis datos personales de conformidad con la Política de Tratamiento de Datos
-                                <a href="https://essilor.com.co/wp-content/uploads/2021/08/Politica-tratamiento-de-datos-Essilor-Col-Agosto-2021-fdo.pdf" target="_blank"> del Grupo Essilor.</a></label>
+                            <label for="terms_accepted"><span class="checkbox"></span>He leído, acepto y autorizo el uso y tratamiento de mis datos personales de conformidad con la <a href="https://essilor.com.co/wp-content/uploads/2021/08/Politica-tratamiento-de-datos-Essilor-Col-Agosto-2021-fdo.pdf" target="_blank"> Política de Tratamiento de Datos</a>
+                                del Grupo Essilor.</label>
                         </div>
                         <div class="contCampo W100">
                             <div class="space"></div>
