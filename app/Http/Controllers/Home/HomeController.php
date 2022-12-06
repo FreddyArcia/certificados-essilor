@@ -54,6 +54,15 @@ class HomeController extends Controller
             $person->terms_accepted = $terms === 'on' ? 1 : 0;
             $code = Code::where('code', $request->only('code')['code'])->orWhere('code','like',$request->only('code')['code'].'%')->first();
             if ($code):
+                if($code->validated_codes->count()>0 && $code->validated_codes()->where('is_store','0')->orderBy('created_at')->first()->person->email!==$person->email):
+                    return response()->json([
+                        'msg' => $msg,
+                        'error' => true,
+                        'redirect' => $redirect,
+                        'transitionCode' => $transitionCode,
+                        'is_invalid_revalidation'=> true
+                    ]);
+                endif;
                 $person_stored = Person::firstOrNew(array('email' => $person->email));
                 $person_stored->name = $person->name;
                 $person_stored->lastname = $person->lastname;

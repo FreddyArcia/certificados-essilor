@@ -30,6 +30,12 @@ let home = {
                                 'es para manejo interno de la compañía.</b>\n' +
                                 '                        por lo tanto no puede validarse\n' +
                                 'por este medio. ¡Gracias!.</p>');
+                        }else if(response.data.is_invalid_revalidation) {
+                            $('.contPopUp').addClass('active');
+                            $('#img_incorrect').show();
+                            $('#textCont').html('<h1 class="title">Este certificado ya fue validado\n\n</h1>\n' +
+                                '                    <p class="textBox"><b>El certificado ya ha sido validado anteriormente con otros datos</b>\n' +
+                                '                        , comunícate con tu distribuidor.</p>');
                         }else {
                             $('.contPopUp').addClass('active');
                             $('#img_incorrect').show();
