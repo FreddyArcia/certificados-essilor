@@ -198,6 +198,33 @@ let certificates = {
             $($obj).button('reset');
         });
     },
+    deleteValidation:function ($obj, $id){
+        $($obj).button('loading');
+        let url = baseUrl + `dashboard/certificates/destroyValidation/${$id}`;
+        $.customConfirm('Confirmación!', '¿Realmente desea borrar este registro?', function () {
+            axios.get(url)
+                .then((response) => {
+                    if (response.data) {
+                        if (!response.data.error) {
+                            $.customConfirmNoCancel('Confirmación!', response.data.msg, function () {
+                                $($obj).button('reset');
+                                window.location.href = response.data.redirect;
+                            }, true, 'ok', true);
+                        } else {
+                            $($obj).button('reset');
+                            $.errorAlert(response.data.msg, true);
+                        }
+                    }
+                })
+                .catch(error => {
+                    $($obj).button('reset');
+                    $.errorAlert('Error del servidor, por favor contacte al administrador del sistema', true);
+                    console.log(error.response)
+                });
+        }, true, 'alert', true, function () {
+            $($obj).button('reset');
+        });
+    },
     getValidators: function ($obj, $data) {
         if (!this.consulting) {
             $($obj).button('loading');
@@ -214,12 +241,15 @@ let certificates = {
                                 html += '<tr>';
                                 html += '<td>' + (item.is_store === 1 ? 'Optica' : 'Usuario Externo') + '</td>'
                                 html += '<td>' + item.person.name + ' ' + item.person.lastname + '</td>'
+                                html += '<td>' + item.person.email+'</td>'
                                 html += '<td>' + (item.is_store === 1 ? item.person.store.store : 'N/A') + '</td>'
                                 let date = moment(item.created_at);
                                 date = date.tz('America/Bogota');
                                 html += '<td>' + date.format('DD/MM/YYYY h:mm a')  + '</td>'
+                                html += `<td><a data-loading-text="<span class='spinner-grow spinner-grow-sm' role='status' aria-hidden='true'></span>" onclick="certificates.deleteValidation(this,${item.id})"><i class="fas fa-trash-alt"></i></a></td>`
                                 html += '</tr>';
                             });
+
                             $('#validations_tbody').html(html);
                             $('#validationsModel').modal('show');
                             table=$('#validationstable').DataTable();

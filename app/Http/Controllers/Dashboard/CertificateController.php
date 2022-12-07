@@ -349,6 +349,44 @@ class CertificateController extends Controller
             'redirect' => $redirect
         ]);
     }
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function destroyValidation($id)
+    {
+        $error = false;
+        $msg = '';
+        $redirect = '';
+        try {
+            ValidatedCode::where('id',$id)->delete();
+            $msg = 'La validación se elimino correctamente!';
+            $redirect = route('dash.certs');
+        } catch (\PDOException $e) {
+            if ($e->getCode() === '23000') {
+                return response()->json([
+                    'msg' => 'Error: No es posible eliminar este registro, porque se encuentra asociado a otros elementos en la base de datos',
+                    'error' => true
+                ]);
+            } else {
+                return response()->json([
+                    'msg' => 'Error: ' . $e->getMessage(),
+                    'error' => true
+                ]);
+            }
+
+        } catch (\Exception $ex) {
+            $msg = $ex->getMessage();
+            $error = true;
+        }
+        return response()->json([
+            'msg' => $msg,
+            'error' => $error,
+            'redirect' => $redirect
+        ]);
+    }
 
     /**
      * @param int $code*

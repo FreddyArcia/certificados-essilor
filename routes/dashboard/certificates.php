@@ -31,6 +31,9 @@ Route::get('/dashboard/certificates/getCerts', '\App\Http\Controllers\Dashboard\
 Route::get('/dashboard/certificates/destroy/{id}', '\App\Http\Controllers\Dashboard\CertificateController@destroy')
     ->middleware('auth')
     ->name('dash.certs.destroy');
+Route::get('/dashboard/certificates/destroyValidation/{id}', '\App\Http\Controllers\Dashboard\CertificateController@destroyValidation')
+    ->middleware('auth')
+    ->name('dash.certs.destroyValidation');
 Route::get('/dashboard/certificates/validations/{id}', '\App\Http\Controllers\Dashboard\CertificateController@getcodevalidations')
     ->middleware('auth')
     ->name('dash.certs.validations');

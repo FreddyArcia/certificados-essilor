@@ -44,8 +44,10 @@
                         <tr>
                             <th>Tipo Cliente</th>
                             <th>Nombre Persona</th>
+                            <th>Email</th>
                             <th>Nombre Optica</th>
                             <th>Fecha Validación</th>
+                            <th style="width: 10%">Acciones</th>
                         </tr>
                         </thead>
                         <tbody id="validations_tbody">
